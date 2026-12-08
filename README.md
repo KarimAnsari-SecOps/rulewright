@@ -1,4 +1,4 @@
-# detection-lab
+# rulewright
 
 A detection-engineering home lab built as code. A small Windows Active Directory range on a desktop ships Sysmon and Security telemetry to an Elastic SIEM in AWS; detections are written as [Sigma](https://sigmahq.io/) rules, tested in CI against real captured events, reviewed as pull requests, and deployed to Kibana through a gated pipeline. The end goal is an MCP server and agents that run this loop with a human approving every deploy.
 
