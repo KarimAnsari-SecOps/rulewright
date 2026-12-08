@@ -42,7 +42,7 @@ def build_bundle() -> list[dict]:
         r["severity"] = SEVERITY.get(r["severity"], "low")
         r["from"] = f"now-{INTERVAL_MIN + LOOKBACK_MIN}m"
         r["meta"] = {"from": f"{LOOKBACK_MIN}m"}
-        r["tags"] = sorted(set(r["tags"]) | {"detection-lab", "sigma"})
+        r["tags"] = sorted(set(r["tags"]) | {"rulewright", "sigma"})
         r["enabled"] = status[r["rule_id"]] in ENABLED_STATUSES
         for key in READ_ONLY:
             r.pop(key, None)
