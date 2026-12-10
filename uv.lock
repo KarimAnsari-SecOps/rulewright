@@ -346,6 +346,18 @@ wheels = [
 ]
 
 [[package]]
+name = "pysigma-pipeline-sysmon"
+version = "2.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pysigma" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/50/63/6df00f93d61ba5585f80114f4def88e6a9984be91d2b2d80fed5dbc786eb/pysigma_pipeline_sysmon-2.0.0.tar.gz", hash = "sha256:a05c4f0d59602c4002bc0a1b9189508454f85ec397f5fd20294d3b56006bee54", size = 11503, upload-time = "2025-11-30T01:46:39.282Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/02/8a/f8d099ce50e0639bd5da7566834e14cd96a50e6d56b1f3143f93113d1f97/pysigma_pipeline_sysmon-2.0.0-py3-none-any.whl", hash = "sha256:84575bbde5dd891882306ca1f6ce16bdc592da2e511ac8960012af2efb9d120b", size = 12586, upload-time = "2025-11-30T01:46:38.052Z" },
+]
+
+[[package]]
 name = "pyyaml"
 version = "6.0.3"
 source = { registry = "https://pypi.org/simple" }
@@ -393,6 +405,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "pysigma" },
     { name = "pysigma-backend-elasticsearch" },
+    { name = "pysigma-pipeline-sysmon" },
     { name = "pyyaml" },
     { name = "requests" },
     { name = "sigma-cli" },
@@ -402,6 +415,7 @@ dependencies = [
 requires-dist = [
     { name = "pysigma", specifier = ">=1.5.1" },
     { name = "pysigma-backend-elasticsearch", specifier = ">=2.1.1" },
+    { name = "pysigma-pipeline-sysmon", specifier = ">=2.0.0" },
     { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "requests", specifier = ">=2.34.2" },
     { name = "sigma-cli", specifier = ">=3.1.0" },
