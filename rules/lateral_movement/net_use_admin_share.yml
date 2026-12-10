@@ -1,6 +1,6 @@
 title: Admin Share Mounted via Net.exe
 id: 9b3d2f6a-5c41-4e8f-a7d2-0e6b1c9f4a58
-status: experimental
+status: test
 description: |
   Detects net.exe or net1.exe mounting a remote administrative share (IPC$, C$,
   ADMIN$ or any other $-suffixed share) with "net use \\host\share$". Mounting
