@@ -35,7 +35,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   rule["Sigma rule<br/>rules/"] --> check["sigma check"]
-  check --> convert["sigma convert<br/>Lucene, ecs_windows pipeline"]
+  check --> convert["sigma convert<br/>Lucene, sysmon + ecs_windows pipelines"]
   convert --> replay["Replay in CI<br/>Elasticsearch 8.17.10 container"]
   fixtures["Attack and benign fixtures<br/>tests/fixtures/"] --> replay
   replay --> review["Pull request review"]
@@ -53,8 +53,8 @@ flowchart LR
 ```
 rules/                 Sigma rules, one directory per ATT&CK tactic
 tests/fixtures/        Captured events: attack_*.json must fire, benign_*.json must not
-tests/mappings/        Snapshot of the production field mapping used by CI   (planned)
-tests/cases/           Per-rule test manifests tying rules to fixtures         (planned)
+tests/mappings/        Snapshot of the production field mapping used by CI
+tests/cases/           Per-rule test manifests tying rules to fixtures
 pipelines/             export_fixtures.py, replay.py, deploy.py
 iac/                   Terraform, Packer and Ansible for the range and SIEM    (planned)
 .github/workflows/     CI and deploy workflows
@@ -67,9 +67,9 @@ Requires [uv](https://docs.astral.sh/uv/). Python 3.14 is pinned in `.python-ver
 ```powershell
 uv sync --locked
 
-# validate and convert every rule (the two excluded validators are explained in ci.yml)
-uv run sigma check --fail-on-issues -x attacktag -x d3_fendtag rules/
-uv run sigma convert -t lucene -p ecs_windows rules/
+# validate and convert every rule (the excluded validator is explained in ci.yml)
+uv run sigma check --fail-on-issues -x d3_fendtag rules/
+uv run sigma convert -t lucene -p sysmon -p ecs_windows rules/
 
 # export fixtures from the SIEM; credentials only ever come from the environment
 $env:ES_URL = "https://<siem-tailscale-ip>:9200"
@@ -81,6 +81,7 @@ uv run pipelines/export_fixtures.py --query 'event.code:4624 AND winlog.event_da
 
 | Rule | Technique | Status |
 |---|---|---|
+| [Admin share mounted via net.exe](rules/lateral_movement/net_use_admin_share.yml) | [T1021.002](https://attack.mitre.org/techniques/T1021/002/) SMB/Windows Admin Shares | test, deployed enabled |
 | [Non-admin user network logon to domain controller](rules/lateral_movement/non_admin_dc_logon.yml) | [T1021](https://attack.mitre.org/techniques/T1021/) Remote Services | experimental, deployed disabled |
 
 ## Status
@@ -88,6 +89,7 @@ uv run pipelines/export_fixtures.py --query 'event.code:4624 AND winlog.event_da
 - [x] Range: pfSense, DC, workstation, Sysmon and Elastic Agent shipping telemetry
 - [x] SIEM: Elasticsearch, Kibana, Fleet Server; zero inbound, Tailscale only; TLS from the stack CA
 - [x] First rule with attack and benign fixtures captured from real events
+- [x] Sysmon process-creation rule shipped through the full pipeline, promoted to `test` and enabled
 - [x] CI: validate and convert every rule on every pull request
 - [x] CI: Elasticsearch service container and fixture replay with assertions
 - [x] Production field-mapping snapshot so CI queries the same field types as Kibana
@@ -104,7 +106,12 @@ Things that cost real time and are now encoded in the rules, scripts or workflow
 - `WorkstationName` is blank in Kerberos network logons; the source host is in `winlog.event_data.IpAddress`. A single `net use` produces dozens of 4624 events because Kerberos re-authenticates per service ticket.
 - A stimulus that reuses a cached session or ticket produces no new event. Attack jobs clear state first (`net use * /delete /y`, `klist purge`) and verify the event on the host before anything is exported.
 - Fleet Server must share Elasticsearch's network namespace in Compose, and agents must be assigned an output that resolves from the range, not the Compose-internal hostname. Healthy agents with no data means the wrong output.
-- pySigma 1.5.x's ATT&CK tag validator compares Sigma tactic tags (`lateral_movement`) against STIX shortnames (`lateral-movement`) and rejects every multi-word tactic; it is excluded in CI with a comment explaining why.
+- Sigma's v2 specification hyphenates tactic tags (`attack.lateral-movement`) and pySigma validates them against the STIX shortnames, so the older underscore form fails `attacktag` for a good reason. The validator stays on.
+- pySigma's ruleset loader, the replay and the deploy all glob `*.yml` only. A rule saved as `.yaml` passes every stage by never being seen; CI fails on any other extension under `rules/` and `tests/cases/`.
+- A generic Sigma category such as `process_creation` carries no event constraint through `ecs_windows` alone. The `sysmon` pipeline runs first and resolves it to the Sysmon channel and event ID, with no change to rules that name a Windows service directly.
+- ECS `process.command_line` is a `wildcard` field with no lowercase sub-field in the Sysmon integration, so command-line matching is case-sensitive although Sigma is not (`process.executable.caseless` exists and the pipeline uses it). The fix is a custom component template plus a pipeline mapping; tracked as a follow-up.
+- `net use` runs inside `net.exe`, while `net user` hands off to a `net1.exe` child. Rules match both images because `net1.exe` can be called directly.
+- Tailscale on pfSense handles subnet routes in its userspace stack, so LAN-to-tailnet connections only work when pfSense source-NATs them to its own tailnet address. That outbound NAT rule binds to an interface group whose membership is runtime state and is lost when `tailscale0` is recreated at boot; a one-line cron re-asserts `ifconfig tailscale0 group Tailscale`.
 - Elastic API keys: authenticate with the `encoded` value from the create response, not `api_key` or `id`.
 - Network logons (4624 type 3) to a domain controller by ordinary users are routine: every workstation sign-in reads Group Policy from `SYSVOL` as that user. The first rule therefore fires on normal domain activity and is kept deployed but disabled as a documented tripwire. Its successors look at *what* was touched (event 5140 share access) and at the source (Sysmon process creation on the workstation).
 
