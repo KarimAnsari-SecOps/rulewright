@@ -1,0 +1,40 @@
+title: Admin Share Mounted via Net.exe
+id: 9b3d2f6a-5c41-4e8f-a7d2-0e6b1c9f4a58
+status: experimental
+description: |
+  Detects net.exe or net1.exe mounting a remote administrative share (IPC$, C$,
+  ADMIN$ or any other $-suffixed share) with "net use \\host\share$". Mounting
+  IPC$ on a domain controller is the first step of many remote enumeration and
+  lateral movement tool chains (SMB-based execution, remote registry, named-pipe
+  access). Observed in the lab as a net.exe child of powershell.exe; "net use"
+  stays in net.exe and does not spawn net1.exe, unlike "net user".
+author: Karim Ansari
+date: 2026-12-09
+references:
+  - https://attack.mitre.org/techniques/T1021/002/
+tags:
+  - attack.lateral-movement
+  - attack.t1021.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    - Image|endswith:
+        - '\net.exe'
+        - '\net1.exe'
+    - OriginalFileName:
+        - 'net.exe'
+        - 'net1.exe'
+  selection_use:
+    CommandLine|contains: ' use '
+  selection_share:
+    CommandLine|contains:
+      - '\IPC$'
+      - '\ADMIN$'
+      - '\\?$'
+  condition: all of selection_*
+falsepositives:
+  - Administrators mapping admin shares by hand for support work
+  - Software deployment or inventory scripts that use net use instead of a service account
+level: medium

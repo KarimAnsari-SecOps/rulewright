@@ -1,0 +1,324 @@
+[
+  {
+    "agent": {
+      "name": "DESKTOP-KK09OSV",
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "type": "filebeat",
+      "ephemeral_id": "4623bef2-c62c-44f1-aa7a-f4ce00c7071e",
+      "version": "8.17.10"
+    },
+    "process": {
+      "args": [
+        "C:\\WINDOWS\\system32\\net.exe",
+        "use",
+        "\\\\WIN-74V8QGMQ52I\\IPC$",
+        "/user:LAB\\noob.two"
+      ],
+      "parent": {
+        "args": [
+          "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        ],
+        "name": "powershell.exe",
+        "pid": 8696,
+        "args_count": 1,
+        "entity_id": "{289a23d5-3161-6b12-f000-000000001400}",
+        "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" "
+      },
+      "pe": {
+        "file_version": "10.0.26100.7019 (WinBuild.160101.0800)",
+        "product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "imphash": "ef46b86c2346da0a991de4b78aaf4e75",
+        "description": "Net Command",
+        "original_file_name": "net.exe",
+        "company": "Microsoft Corporation"
+      },
+      "name": "net.exe",
+      "pid": 6072,
+      "working_directory": "C:\\WINDOWS\\system32\\",
+      "args_count": 4,
+      "entity_id": "{289a23d5-3275-6b12-3801-000000001400}",
+      "hash": {
+        "sha1": "3b0f836c81f49026ddde7d86e4c2f4d17ed6d71f",
+        "sha256": "bb3e638c8b5b6ef80847e364aeef2796cad25d3539cf9b41d3820fa48943e777",
+        "md5": "8a1e71312bd2aae202652113049cdbd1"
+      },
+      "executable": "C:\\Windows\\System32\\net.exe",
+      "command_line": "\"C:\\WINDOWS\\system32\\net.exe\" use \\\\WIN-74V8QGMQ52I\\IPC$ /user:LAB\\noob.two"
+    },
+    "winlog": {
+      "computer_name": "DESKTOP-KK09OSV.lab.local",
+      "process": {
+        "pid": 3448,
+        "thread": {
+          "id": 4872
+        }
+      },
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "event_data": {
+        "Company": "Microsoft Corporation",
+        "LogonGuid": "{289a23d5-30fd-6b12-59b6-100000000000}",
+        "Description": "Net Command",
+        "TerminalSessionId": "1",
+        "IntegrityLevel": "Medium",
+        "Product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "ParentUser": "LAB\\noob.two",
+        "FileVersion": "10.0.26100.7019 (WinBuild.160101.0800)",
+        "LogonId": "0x10b659"
+      },
+      "opcode": "Info",
+      "version": 5,
+      "record_id": "17090",
+      "task": "Sysmon service state changed",
+      "event_id": "1",
+      "provider_guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "api": "wineventlog",
+      "provider_name": "Microsoft-Windows-Sysmon",
+      "user": {
+        "identifier": "S-1-5-18",
+        "domain": "NT AUTHORITY",
+        "name": "SYSTEM",
+        "type": "User"
+      }
+    },
+    "log": {
+      "level": "information"
+    },
+    "elastic_agent": {
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "rule": {
+      "name": "technique_id=T1018,technique_name=Remote System Discovery"
+    },
+    "message": "Process Create:\nRuleName: technique_id=T1018,technique_name=Remote System Discovery\nUtcTime: 2026-12-04 03:24:37.102\nProcessGuid: {289a23d5-3275-6b12-3801-000000001400}\nProcessId: 6072\nImage: C:\\Windows\\System32\\net.exe\nFileVersion: 10.0.26100.7019 (WinBuild.160101.0800)\nDescription: Net Command\nProduct: Microsoft\u00ae Windows\u00ae Operating System\nCompany: Microsoft Corporation\nOriginalFileName: net.exe\nCommandLine: \"C:\\WINDOWS\\system32\\net.exe\" use \\\\WIN-74V8QGMQ52I\\IPC$ /user:LAB\\noob.two\nCurrentDirectory: C:\\WINDOWS\\system32\\\nUser: LAB\\noob.two\nLogonGuid: {289a23d5-30fd-6b12-59b6-100000000000}\nLogonId: 0x10B659\nTerminalSessionId: 1\nIntegrityLevel: Medium\nHashes: SHA1=3B0F836C81F49026DDDE7D86E4C2F4D17ED6D71F,MD5=8A1E71312BD2AAE202652113049CDBD1,SHA256=BB3E638C8B5B6EF80847E364AEEF2796CAD25D3539CF9B41D3820FA48943E777,IMPHASH=EF46B86C2346DA0A991DE4B78AAF4E75\nParentProcessGuid: {289a23d5-3161-6b12-f000-000000001400}\nParentProcessId: 8696\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \nParentUser: LAB\\noob.two",
+    "input": {
+      "type": "winlog"
+    },
+    "@timestamp": "2026-12-04T03:24:37.102Z",
+    "ecs": {
+      "version": "8.17.0"
+    },
+    "related": {
+      "user": [
+        "noob.two"
+      ],
+      "hash": [
+        "bb3e638c8b5b6ef80847e364aeef2796cad25d3539cf9b41d3820fa48943e777",
+        "3b0f836c81f49026ddde7d86e4c2f4d17ed6d71f",
+        "8a1e71312bd2aae202652113049cdbd1",
+        "ef46b86c2346da0a991de4b78aaf4e75"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "windows.sysmon_operational"
+    },
+    "host": {
+      "hostname": "DESKTOP-KK09OSV",
+      "os": {
+        "build": "26300.9711",
+        "kernel": "10.0.26100.9711 (WinBuild.160101.0800)",
+        "name": "Windows 11 Enterprise Evaluation",
+        "type": "windows",
+        "family": "windows",
+        "version": "10.0",
+        "platform": "windows"
+      },
+      "ip": [
+        "fe80::1463:b56c:6d2b:aa83",
+        "10.10.10.102"
+      ],
+      "name": "desktop-kk09osv",
+      "id": "289a23d5-0515-47bd-80d4-f502a0abee15",
+      "mac": [
+        "00-0C-29-7A-B3-37"
+      ],
+      "architecture": "x86_64"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-04T03:24:48Z",
+      "code": "1",
+      "provider": "Microsoft-Windows-Sysmon",
+      "created": "2026-12-04T03:24:38.357Z",
+      "kind": "event",
+      "action": "Process creation",
+      "category": [
+        "process"
+      ],
+      "type": [
+        "start"
+      ],
+      "dataset": "windows.sysmon_operational"
+    },
+    "user": {
+      "domain": "LAB",
+      "name": "noob.two",
+      "id": "S-1-5-18"
+    }
+  },
+  {
+    "agent": {
+      "name": "DESKTOP-KK09OSV",
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "ephemeral_id": "4623bef2-c62c-44f1-aa7a-f4ce00c7071e",
+      "type": "filebeat",
+      "version": "8.17.10"
+    },
+    "process": {
+      "args": [
+        "C:\\WINDOWS\\system32\\net.exe",
+        "use",
+        "\\\\WIN-7474V8QGMQ52I\\IPC$",
+        "/user:LAB\\noob.two"
+      ],
+      "parent": {
+        "args": [
+          "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        ],
+        "name": "powershell.exe",
+        "pid": 8696,
+        "args_count": 1,
+        "entity_id": "{289a23d5-3161-6b12-f000-000000001400}",
+        "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" "
+      },
+      "pe": {
+        "file_version": "10.0.26100.7019 (WinBuild.160101.0800)",
+        "product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "imphash": "ef46b86c2346da0a991de4b78aaf4e75",
+        "description": "Net Command",
+        "original_file_name": "net.exe",
+        "company": "Microsoft Corporation"
+      },
+      "name": "net.exe",
+      "pid": 7288,
+      "working_directory": "C:\\WINDOWS\\system32\\",
+      "args_count": 4,
+      "entity_id": "{289a23d5-31ef-6b12-0601-000000001400}",
+      "hash": {
+        "sha1": "3b0f836c81f49026ddde7d86e4c2f4d17ed6d71f",
+        "sha256": "bb3e638c8b5b6ef80847e364aeef2796cad25d3539cf9b41d3820fa48943e777",
+        "md5": "8a1e71312bd2aae202652113049cdbd1"
+      },
+      "executable": "C:\\Windows\\System32\\net.exe",
+      "command_line": "\"C:\\WINDOWS\\system32\\net.exe\" use \\\\WIN-7474V8QGMQ52I\\IPC$ /user:LAB\\noob.two"
+    },
+    "winlog": {
+      "computer_name": "DESKTOP-KK09OSV.lab.local",
+      "process": {
+        "pid": 3448,
+        "thread": {
+          "id": 4872
+        }
+      },
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "event_data": {
+        "Company": "Microsoft Corporation",
+        "LogonGuid": "{289a23d5-30fd-6b12-59b6-100000000000}",
+        "Description": "Net Command",
+        "TerminalSessionId": "1",
+        "IntegrityLevel": "Medium",
+        "Product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "ParentUser": "LAB\\noob.two",
+        "FileVersion": "10.0.26100.7019 (WinBuild.160101.0800)",
+        "LogonId": "0x10b659"
+      },
+      "opcode": "Info",
+      "version": 5,
+      "record_id": "16937",
+      "event_id": "1",
+      "task": "Sysmon service state changed",
+      "provider_guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "api": "wineventlog",
+      "provider_name": "Microsoft-Windows-Sysmon",
+      "user": {
+        "identifier": "S-1-5-18",
+        "domain": "NT AUTHORITY",
+        "name": "SYSTEM",
+        "type": "User"
+      }
+    },
+    "log": {
+      "level": "information"
+    },
+    "elastic_agent": {
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "rule": {
+      "name": "technique_id=T1018,technique_name=Remote System Discovery"
+    },
+    "message": "Process Create:\nRuleName: technique_id=T1018,technique_name=Remote System Discovery\nUtcTime: 2026-12-04 03:22:23.989\nProcessGuid: {289a23d5-31ef-6b12-0601-000000001400}\nProcessId: 7288\nImage: C:\\Windows\\System32\\net.exe\nFileVersion: 10.0.26100.7019 (WinBuild.160101.0800)\nDescription: Net Command\nProduct: Microsoft\u00ae Windows\u00ae Operating System\nCompany: Microsoft Corporation\nOriginalFileName: net.exe\nCommandLine: \"C:\\WINDOWS\\system32\\net.exe\" use \\\\WIN-7474V8QGMQ52I\\IPC$ /user:LAB\\noob.two\nCurrentDirectory: C:\\WINDOWS\\system32\\\nUser: LAB\\noob.two\nLogonGuid: {289a23d5-30fd-6b12-59b6-100000000000}\nLogonId: 0x10B659\nTerminalSessionId: 1\nIntegrityLevel: Medium\nHashes: SHA1=3B0F836C81F49026DDDE7D86E4C2F4D17ED6D71F,MD5=8A1E71312BD2AAE202652113049CDBD1,SHA256=BB3E638C8B5B6EF80847E364AEEF2796CAD25D3539CF9B41D3820FA48943E777,IMPHASH=EF46B86C2346DA0A991DE4B78AAF4E75\nParentProcessGuid: {289a23d5-3161-6b12-f000-000000001400}\nParentProcessId: 8696\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \nParentUser: LAB\\noob.two",
+    "input": {
+      "type": "winlog"
+    },
+    "@timestamp": "2026-12-04T03:22:23.989Z",
+    "ecs": {
+      "version": "8.17.0"
+    },
+    "related": {
+      "user": [
+        "noob.two"
+      ],
+      "hash": [
+        "bb3e638c8b5b6ef80847e364aeef2796cad25d3539cf9b41d3820fa48943e777",
+        "3b0f836c81f49026ddde7d86e4c2f4d17ed6d71f",
+        "8a1e71312bd2aae202652113049cdbd1",
+        "ef46b86c2346da0a991de4b78aaf4e75"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "windows.sysmon_operational"
+    },
+    "host": {
+      "hostname": "DESKTOP-KK09OSV",
+      "os": {
+        "build": "26300.9711",
+        "kernel": "10.0.26100.9711 (WinBuild.160101.0800)",
+        "name": "Windows 11 Enterprise Evaluation",
+        "family": "windows",
+        "type": "windows",
+        "version": "10.0",
+        "platform": "windows"
+      },
+      "ip": [
+        "fe80::1463:b56c:6d2b:aa83",
+        "169.254.254.43"
+      ],
+      "name": "desktop-kk09osv",
+      "id": "289a23d5-0515-47bd-80d4-f502a0abee15",
+      "mac": [
+        "00-0C-29-7A-B3-37"
+      ],
+      "architecture": "x86_64"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-04T03:22:31Z",
+      "code": "1",
+      "provider": "Microsoft-Windows-Sysmon",
+      "kind": "event",
+      "created": "2026-12-04T03:22:25.851Z",
+      "action": "Process creation",
+      "category": [
+        "process"
+      ],
+      "type": [
+        "start"
+      ],
+      "dataset": "windows.sysmon_operational"
+    },
+    "user": {
+      "domain": "LAB",
+      "name": "noob.two",
+      "id": "S-1-5-18"
+    }
+  }
+]

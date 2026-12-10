@@ -1,0 +1,10 @@
+# No filter_* blocks in this rule, so the benign fixture is a pure precision test:
+# "net use * /delete", "net user" / "net1 user", bare "net use", "net time \\dc"
+# and a non-admin share mapping must all stay silent.
+
+rule: rules/lateral_movement/net_use_admin_share.yml
+fixtures:
+  - file: tests/fixtures/attack_net_use_admin_share.json
+    expect: all
+  - file: tests/fixtures/benign_net_commands.json
+    expect: none

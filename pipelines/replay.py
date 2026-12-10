@@ -28,6 +28,7 @@ import yaml
 from sigma.backends.elasticsearch import LuceneBackend
 from sigma.collection import SigmaCollection
 from sigma.pipelines.elasticsearch import ecs_windows
+from sigma.pipelines.sysmon import sysmon_pipeline
 from sigma.rule import SigmaRule
 
 RULES_DIR, CASES_DIR, FIXTURES_DIR, MAPPINGS_DIR = "rules", "tests/cases", "tests/fixtures", "tests/mappings"
@@ -47,7 +48,7 @@ class ES:
 
 def backend() -> LuceneBackend:
     # A fresh backend per conversion: the pipeline mutates the rules it processes.
-    return LuceneBackend(processing_pipeline=ecs_windows())
+        return LuceneBackend(processing_pipeline=sysmon_pipeline() + ecs_windows())
 
 
 def install_mappings(es: ES) -> list[str]:
@@ -70,6 +71,7 @@ def install_mappings(es: ES) -> list[str]:
         })
         streams.append(ds)
     return streams
+
 
 
 def data_stream_of(doc: dict, path: str) -> str:

@@ -32,12 +32,20 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --locked
-
+        
+      - name: Enforce .yml file extension
+        # pySigma, replay.py and deploy.py only load *.yml; a .yaml rule or case file
+        # would be silently skipped by validation, tests and deploy.
+        run: |
+          bad=$(find rules tests/cases -type f ! -name '*.yml' ! -name '.gitkeep')
+          if [ -n "$bad" ]; then
+            echo "::error::Rules and test cases must use the .yml extension:"
+            echo "$bad"
+            exit 1
+          fi
       - name: Validate Sigma rules
-        # attacktag: pySigma 1.5.x compares Sigma tactic tags (lateral_movement) against
-        # STIX shortnames (lateral-movement), so every multi-word tactic is rejected.
         # d3_fendtag: unused here, and it downloads from d3fend.mitre.org each run.
-        run: uv run sigma check --fail-on-issues -x attacktag -x d3_fendtag rules/
+        run: uv run sigma check --fail-on-issues -x d3_fendtag rules/
         
       - name: Wait for Elasticsearch
         run: > 
@@ -45,7 +53,7 @@ jobs:
           "http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=60s"
 
       - name: Convert rules to Lucene
-        run: uv run sigma convert -t lucene -p ecs_windows rules/
+        run: uv run sigma convert -t lucene -p sysmon -p ecs_windows rules/
 
       - name: Build Kibana rule bundle
         run: uv run pipelines/deploy.py --dry-run

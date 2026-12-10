@@ -23,6 +23,7 @@ import requests
 from sigma.backends.elasticsearch import LuceneBackend
 from sigma.collection import SigmaCollection
 from sigma.pipelines.elasticsearch import ecs_windows
+from sigma.pipelines.sysmon import sysmon_pipeline
 
 RULES_DIR = "rules"
 BUNDLE = os.path.join("build", "rules.ndjson")
@@ -32,7 +33,7 @@ READ_ONLY = ("id", "immutable", "output_index", "throttle")   # export-only fiel
 ENABLED_STATUSES = {"test", "stable"}   # experimental and deprecated rules deploy disabled
 
 def build_bundle() -> list[dict]:
-    backend = LuceneBackend(processing_pipeline=ecs_windows(),
+    backend = LuceneBackend(processing_pipeline=sysmon_pipeline() + ecs_windows(),
                             index_names=["logs-*"], schedule_interval=INTERVAL_MIN)
     collection = SigmaCollection.load_ruleset([RULES_DIR])
     rules = backend.convert(collection, output_format="siem_rule_ndjson")
