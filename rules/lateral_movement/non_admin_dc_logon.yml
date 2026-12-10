@@ -34,4 +34,4 @@ detection:
 falsepositives:
   - Help desk staff with legitimate DC access
   - Backup or monitoring service accounts not yet added to the filter
-level: high
+level: low
