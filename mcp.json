@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "rulewright-siem": {
+      "command": "uv",
+      "args": ["run", "--directory", ".", "servers/siem_server.py"],
+      "env": {
+        "ES_URL": "${ES_URL}",
+        "ES_API_KEY": "${ES_API_KEY}"
+      }
+    },
+    "rulewright-intel": {
+      "command": "uv",
+      "args": ["run", "--directory", ".", "servers/intel_server.py"]
+    }
+  }
+}
+

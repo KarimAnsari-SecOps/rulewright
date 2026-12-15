@@ -58,6 +58,9 @@ jobs:
       - name: Build Kibana rule bundle
         run: uv run pipelines/deploy.py --dry-run
 
+      - name: Import MCP servers
+        run: uv run servers/list_tools.py
+
       - name: Replay rules against fixtures
         run: uv run pipelines/replay.py
       
