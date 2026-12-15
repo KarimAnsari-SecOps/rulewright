@@ -1,5 +1,5 @@
 ---
-name: draft-detection
+name: draft-detections
 description: End-to-end workflow for drafting a new detection for one ATT&CK technique in rulewright - coverage check, research, rule draft, live preview, fixtures and case file. Use when asked to draft, write or propose a detection for a technique ID.
 ---
 
