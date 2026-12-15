@@ -38,6 +38,9 @@ def build_bundle() -> list[dict]:
     collection = SigmaCollection.load_ruleset([RULES_DIR])
     rules = backend.convert(collection, output_format="siem_rule_ndjson")
     status = {str(r.id): (r.status.name.lower() if r.status else "experimental") for r in collection.rules}
+    # Optional `investigation_guide:` block in a rule becomes the Kibana rule's Investigation guide tab.
+    guides = {str(r.id): r.custom_attributes["investigation_guide"].strip()
+              for r in collection.rules if r.custom_attributes.get("investigation_guide")}
     for r in rules:
         r["name"] = r["name"].removeprefix("SIGMA - ")
         r["severity"] = SEVERITY.get(r["severity"], "low")
@@ -45,6 +48,8 @@ def build_bundle() -> list[dict]:
         r["meta"] = {"from": f"{LOOKBACK_MIN}m"}
         r["tags"] = sorted(set(r["tags"]) | {"rulewright", "sigma"})
         r["enabled"] = status[r["rule_id"]] in ENABLED_STATUSES
+        if r["rule_id"] in guides:
+            r["note"] = guides[r["rule_id"]]
         for key in READ_ONLY:
             r.pop(key, None)
     return rules
