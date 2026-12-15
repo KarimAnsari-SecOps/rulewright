@@ -1,6 +1,6 @@
 # rulewright
 
-A detection-engineering home lab built as code. A small Windows Active Directory range on a desktop ships Sysmon and Security telemetry to an Elastic SIEM in AWS; detections are written as [Sigma](https://sigmahq.io/) rules, tested in CI against real captured events, reviewed as pull requests, and deployed to Kibana through a gated pipeline. The end goal is an MCP server and agents that run this loop with a human approving every deploy.
+A detection-engineering home lab built as code. A small Windows Active Directory range on a desktop ships Sysmon and Security telemetry to an Elastic SIEM in AWS; detections are written as [Sigma](https://sigmahq.io/) rules, tested in CI against real captured events, reviewed as pull requests, and deployed to Kibana through a gated pipeline. Two MCP servers, split by trust boundary, now expose the SIEM and public threat context to agents; the next step is an agent that runs this loop with a human approving every deploy.
 
 Everything in this repo is reproducible from the instructions below. Nothing in it is a secret: credentials come from environment variables or GitHub secrets, never from files.
 
@@ -23,7 +23,13 @@ flowchart LR
     kb --- es
   end
   pf -- "Tailscale" --> fleet
-  ci["GitHub Actions"] -. "deploy via Tailscale-joined runner (planned)" .-> kb
+  subgraph mcp["Desktop: MCP servers, one per trust boundary"]
+    siemsrv["SIEM server<br/>one read-only API key"]
+    intelsrv["Intel server<br/>no credentials"]
+  end
+  siemsrv -- "Tailscale, read" --> es
+  intelsrv -- "HTTPS" --> feeds["ATT&CK STIX, CISA KEV"]
+  ci["GitHub Actions"] -- "deploy via Tailscale-joined runner,<br/>human-approved" --> kb
 ```
 
 - **Range.** Two Windows VMs on a host-only network with no path to the internet except pfSense, whose LAN rules allow exactly two destinations: Fleet (8220) and Elasticsearch (9200) on the SIEM, over Tailscale. Everything else is logged and dropped. Each VM runs Sysmon with the [olafhartong modular config](https://github.com/olafhartong/sysmon-modular) and Elastic Agent 8.17.10, enrolled through Fleet.
@@ -56,6 +62,8 @@ tests/fixtures/        Captured events: attack_*.json must fire, benign_*.json m
 tests/mappings/        Snapshot of the production field mapping used by CI
 tests/cases/           Per-rule test manifests tying rules to fixtures
 pipelines/             export_fixtures.py, replay.py, deploy.py
+servers/               MCP servers: siem_server.py (read-only SIEM), intel_server.py (ATT&CK, KEV, rule index)
+.mcp.json              Server declarations for MCP clients; credentials referenced from the environment
 iac/                   Terraform, Packer and Ansible for the range and SIEM    (planned)
 .github/workflows/     CI and deploy workflows
 ```
@@ -75,6 +83,12 @@ uv run sigma convert -t lucene -p sysmon -p ecs_windows rules/
 $env:ES_URL = "https://<siem-tailscale-ip>:9200"
 $env:ES_API_KEY = "<encoded API key with read on logs-*>"
 uv run pipelines/export_fixtures.py --query 'event.code:4624 AND winlog.event_data.LogonType:3' --minutes 30 --out tests/fixtures/example.json
+
+# MCP servers in MCP Inspector (Node.js). Clients do not inherit your shell's environment,
+# so the SIEM key is passed explicitly; the intel server needs nothing.
+npx @modelcontextprotocol/inspector -e "ES_URL=$env:ES_URL" -e "ES_API_KEY=$env:ES_API_KEY" uv run --directory C:\dev\rulewright servers/siem_server.py
+npx @modelcontextprotocol/inspector uv run --directory C:\dev\rulewright servers/intel_server.py
+uv run servers/list_tools.py      # import both servers and print their tools; CI runs this too
 ```
 
 ## Detections
@@ -83,6 +97,19 @@ uv run pipelines/export_fixtures.py --query 'event.code:4624 AND winlog.event_da
 |---|---|---|
 | [Admin share mounted via net.exe](rules/lateral_movement/net_use_admin_share.yml) | [T1021.002](https://attack.mitre.org/techniques/T1021/002/) SMB/Windows Admin Shares | test, deployed enabled |
 | [Non-admin user network logon to domain controller](rules/lateral_movement/non_admin_dc_logon.yml) | [T1021](https://attack.mitre.org/techniques/T1021/) Remote Services | experimental, deployed disabled |
+
+## MCP servers
+
+An agent's permissions come from which servers it can reach, not from instructions in its prompt, so each server holds exactly one kind of access and nothing else.
+
+| Server | Holds | Tools | Cannot |
+| --- | --- | --- | --- |
+| `servers/siem_server.py` | one Elasticsearch API key with `read` on `logs-*` | `search_events`, `get_fields`, `convert_rule`, `preview_rule`, `export_fixture` | write to the SIEM, deploy a rule, touch the range |
+| `servers/intel_server.py` | nothing | `lookup_technique`, `search_techniques`, `kev_recent`, `list_rules`, `rules_for_technique` | reach the SIEM or the range, write to the repo |
+
+The SIEM server's only writes are fixture files under `tests/fixtures/`, named `attack_*` or `benign_*`, never overwritten without being asked. Both servers speak stdio, refuse out-of-range inputs with a plain-English reason, and keep credentials in the server process; nothing secret is ever returned to the model. `lookup_technique` returns ATT&CK's detection strategies and analytics, so an agent can read which log sources MITRE expects (for T1021.002: Sysmon event 1, Sysmon 3 and 22, Security 4624 and 4648) before it drafts a rule.
+
+A third server that would run attack techniques on the range is deliberately not built. Execution is the highest blast radius in the system and the one place where a prompt injection carried in a log line could become code running on a host, so a human runs the technique and the agents do everything else.
 
 ## Status
 
@@ -96,7 +123,9 @@ uv run pipelines/export_fixtures.py --query 'event.code:4624 AND winlog.event_da
 - [ ] GitHub App identity for automation (Contents and Pull requests only)
 - [x] Protected `production` environment, Tailscale-joined runner, deploy to the Kibana rules API
 - [ ] Infrastructure as code for the range and SIEM
-- [ ] MCP server exposing stimulus, export and replay as tools; agents that draft rules and open PRs
+- [x] MCP servers: read-only SIEM server (search, field mapping, rule preview, fixture export) and credential-free intel server (ATT&CK detection strategies, CISA KEV, rule index), tested with MCP Inspector
+- [ ] Detection agent: technique in, Sigma rule drafted from real events, previewed, fixtures exported, pull request opened
+- [ ] Lab server for allowlisted attack stimulus — deferred by design; a human runs the technique
 
 ## Notes from the build
 
@@ -114,9 +143,12 @@ Things that cost real time and are now encoded in the rules, scripts or workflow
 - Tailscale on pfSense handles subnet routes in its userspace stack, so LAN-to-tailnet connections only work when pfSense source-NATs them to its own tailnet address. That outbound NAT rule binds to an interface group whose membership is runtime state and is lost when `tailscale0` is recreated at boot; a one-line cron re-asserts `ifconfig tailscale0 group Tailscale`.
 - Elastic API keys: authenticate with the `encoded` value from the create response, not `api_key` or `id`.
 - Network logons (4624 type 3) to a domain controller by ordinary users are routine: every workstation sign-in reads Group Policy from `SYSVOL` as that user. The first rule therefore fires on normal domain activity and is kept deployed but disabled as a documented tripwire. Its successors look at *what* was touched (event 5140 share access) and at the source (Sysmon process creation on the workstation).
+- MCP clients hand a stdio server an allowlisted environment, not the shell's, and MCP Inspector spawns it from its own working directory. Credentials therefore go in explicitly (`-e` flags, or `env` in `.mcp.json`) and commands pin the project with `uv run --directory`.
+- ATT&CK v18 moved detection guidance off the technique object into detection strategies and analytics, each naming its log sources; `x_mitre_detection` is empty now. The intel server reads the new objects.
 
 ## Security posture
 
 - No inbound ports anywhere: the SIEM's security group is empty, the range sits behind a default-deny firewall, and all three tiers are reachable only over Tailscale.
-- The CI token is scoped to `contents: read`. Deploys will use a dedicated GitHub App and a protected environment with a required reviewer; nothing deploys on a green check alone.
+- The CI token is scoped to `contents: read`. Deploys run only from the protected `production` environment with a required reviewer; nothing deploys on a green check alone. A dedicated GitHub App identity for automation is still to do.
+- Agents get capability only through MCP servers split by trust boundary: the SIEM server holds one read-only key, the intel server holds nothing, and no server can deploy or execute. Credentials live in the server process and never enter a model's context.
 - Fixtures are real events from an isolated lab domain and contain lab-private addresses and account names only. The export script reads credentials from the environment and the repo ignores `.env`, keys and certificates.
