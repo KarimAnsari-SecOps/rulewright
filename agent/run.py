@@ -101,11 +101,14 @@ def changed_files() -> tuple[list[str], list[str]]:
 
 
 def run_agent(tid: str, window: str, model: str, max_turns: int) -> dict:
-    prompt = (f"/draft-detection {tid}\n\n"
-              f"Attack run window and context: {window}\n"
-              f"Today's date: {datetime.now():%Y-%m-%d}.\n"
+    # One line only: on Windows `claude` is a .cmd shim run through cmd.exe, which cuts an argument
+    # at its first newline and silently drops every flag after it.
+    prompt = (f"/draft-detection {tid} -- Attack run window and context: {window}. "
+              f"Today's date: {datetime.now():%Y-%m-%d}. "
               "You are running unattended: if you need a human answer, stop and put the question in "
               "the report's Open questions instead of asking.")
+    for bad in '\r\n"%&|<>^':
+        prompt = prompt.replace(bad, " ")
     cmd = [
         os.environ.get("RULEWRIGHT_CLAUDE", "claude"), "-p", prompt,
         "--output-format", "json",
