@@ -45,8 +45,8 @@ REPORTS = REPO / "build" / "agent"
 TECHNIQUE = re.compile(r"^T\d{4}(\.\d{3})?$")
 
 ALLOWED_TOOLS = [
-    "mcp__rulewright-siem__*",
-    "mcp__rulewright-intel__*",
+    "mcp__rulewright-siem",     # server-level rule: every tool on that server
+    "mcp__rulewright-intel",
     "Read", "Glob", "Grep", "Skill",
     "Write(rules/**)", "Edit(rules/**)",
     "Write(tests/cases/**)", "Edit(tests/cases/**)",
@@ -79,6 +79,10 @@ def preflight(no_pr: bool) -> str | None:
     for var in ("ES_URL", "ES_API_KEY"):
         if not os.environ.get(var):
             return f"{var} is not set; the SIEM server needs it."
+    if not (REPO / ".mcp.json").is_file():
+        return ".mcp.json is missing at the repo root (check the leading dot)."
+    if not (REPO / ".claude" / "skills" / "draft-detection" / "SKILL.md").is_file():
+        return ".claude/skills/draft-detection/SKILL.md is missing (the folder name is the command name)."
     if git("branch", "--show-current") != "main":
         return "start from main (`git switch main`)."
     if git("status", "--porcelain"):
@@ -113,10 +117,18 @@ def run_agent(tid: str, window: str, model: str, max_turns: int) -> dict:
     ]
     print(f"Running the agent on {tid} with {model} (up to {max_turns} turns) ...")
     proc = sh(*cmd, check=False)
-    try:
-        return json.loads(proc.stdout)
-    except json.JSONDecodeError:
-        return {"is_error": True, "result": (proc.stdout or "") + (proc.stderr or "")}
+    # Normally stdout is one JSON object. Tolerate text printed before it (warnings) and pretty-printing.
+    text = proc.stdout or ""
+    dec = json.JSONDecoder()
+    for i in [m for m in range(len(text)) if text[m] == "{"]:
+        try:
+            out, _ = dec.raw_decode(text[i:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(out, dict) and "result" in out:
+            return out
+    return {"is_error": True, "unparsed": True,
+            "result": ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()}
 
 
 def check_outputs(new: list[str]) -> tuple[list[str], str | None]:
@@ -201,6 +213,9 @@ def main() -> int:
     print(f"Report: {report_path.relative_to(REPO).as_posix()}")
 
     new, touched = changed_files()
+    if out.get("unparsed"):
+        discard(branch, new)
+        return fail("could not read Claude Code's JSON output; raw output is in the report file.")
     if out.get("is_error"):
         discard(branch, new)
         return fail(f"agent run failed: {report[:500]}")
