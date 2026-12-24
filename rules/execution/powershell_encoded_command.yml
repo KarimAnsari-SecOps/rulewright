@@ -1,0 +1,43 @@
+title: PowerShell Launched with an Encoded Command
+id: 5c0d7e4a-8b1f-4e0e-9a63-2f7d1b9c4e58
+status: experimental
+description: |
+    Detects powershell.exe or pwsh.exe started with an encoded command argument followed by a
+    base64 blob. PowerShell accepts the parameter abbreviated, in any letter case and with
+    either "-" or "/" as the prefix, so the rule matches the argument with a regex rather than
+    a list of spellings. In the lab (host desktop-kk09osv, user noob.two) the process was
+    launched from an interactive powershell.exe parent using the quoted full path
+    "C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe"; observed spellings are
+    -EncodedCommand, -ENC, -enco, /ec and -eNcOdEdCoMmAnD. Encoded commands hide script content
+    from simple command-line inspection and are common in malware and living-off-the-land tooling.
+investigation_guide: |
+    1. Decode the base64 argument (UTF-16LE) and read what it runs. Obfuscated or download-and-execute content is a strong lead.
+    2. Check the parent process. An interactive PowerShell, Office app, script host, browser or services.exe parent is more suspicious than a known management agent.
+    3. Check the user and host role. Compare against admin automation that is known to use -EncodedCommand (software deployment, monitoring agents, scheduled tasks).
+    4. A benign explanation is a documented tool that launches PowerShell this way; confirm with its owner and pin its parent and command line.
+    5. If malicious, pivot to child processes and network connections from the same process.entity_id, other hosts with the same encoded blob, and Security log logons for the user around the same time.
+falsepositives:
+    - Software deployment, configuration management or monitoring agents that wrap scripts with -EncodedCommand
+    - Administrators running base64-encoded one-liners from a console
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+author: Karim Ansari
+date: 2026-12-24
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        - Image|endswith:
+              - '\powershell.exe'
+              - '\pwsh.exe'
+        - OriginalFileName:
+              - 'PowerShell.EXE'
+              - 'pwsh.dll'
+    selection_encoded_arg:
+        CommandLine|re: '.*[ ][-/]([Ee][Nn][Cc][A-Za-z]*|[Ee][Cc]|[Ee])[ ]+[A-Za-z0-9+/=]{20,}.*'
+    condition: all of selection_*
+level: medium

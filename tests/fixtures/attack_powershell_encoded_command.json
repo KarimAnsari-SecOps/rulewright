@@ -1,0 +1,1286 @@
+[
+  {
+    "agent": {
+      "name": "DESKTOP-KK09OSV",
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "type": "filebeat",
+      "ephemeral_id": "75045a6c-9c6c-44dd-832d-edb51f13a8c3",
+      "version": "8.17.10"
+    },
+    "process": {
+      "args": [
+        "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-eNcOdEdCoMmAnD",
+        "VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+      ],
+      "parent": {
+        "args": [
+          "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        ],
+        "name": "powershell.exe",
+        "pid": 1732,
+        "args_count": 1,
+        "entity_id": "{289a23d5-3854-6b28-2415-000000001600}",
+        "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" "
+      },
+      "pe": {
+        "file_version": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "imphash": "d13bdc01abff6f56ad7b49b3f47c0de2",
+        "description": "Windows PowerShell",
+        "original_file_name": "PowerShell.EXE",
+        "company": "Microsoft Corporation"
+      },
+      "name": "powershell.exe",
+      "pid": 2696,
+      "working_directory": "C:\\WINDOWS\\system32\\",
+      "args_count": 3,
+      "entity_id": "{289a23d5-a903-6b2d-a817-000000001600}",
+      "hash": {
+        "sha1": "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "sha256": "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "md5": "72b6875643f7daa7299362d10aa44e3a"
+      },
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -eNcOdEdCoMmAnD VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+    },
+    "winlog": {
+      "computer_name": "DESKTOP-KK09OSV.lab.local",
+      "process": {
+        "pid": 3536,
+        "thread": {
+          "id": 4760
+        }
+      },
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "event_data": {
+        "Company": "Microsoft Corporation",
+        "LogonGuid": "{289a23d5-80c9-6b19-bb03-2a0000000000}",
+        "Description": "Windows PowerShell",
+        "IntegrityLevel": "Medium",
+        "TerminalSessionId": "1",
+        "ParentUser": "LAB\\noob.two",
+        "Product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "LogonId": "0x2a03bb"
+      },
+      "opcode": "Info",
+      "version": 5,
+      "record_id": "38804",
+      "event_id": "1",
+      "task": "Process Create (rule: ProcessCreate)",
+      "provider_guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "api": "wineventlog",
+      "provider_name": "Microsoft-Windows-Sysmon",
+      "user": {
+        "identifier": "S-1-5-18",
+        "domain": "NT AUTHORITY",
+        "name": "SYSTEM",
+        "type": "User"
+      }
+    },
+    "log": {
+      "level": "information"
+    },
+    "elastic_agent": {
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "rule": {
+      "name": "technique_id=T1059.001,technique_name=PowerShell"
+    },
+    "message": "Process Create:\nRuleName: technique_id=T1059.001,technique_name=PowerShell\nUtcTime: 2026-12-24 23:21:39.673\nProcessGuid: {289a23d5-a903-6b2d-a817-000000001600}\nProcessId: 2696\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nFileVersion: 10.0.26100.9549 (WinBuild.160101.0800)\nDescription: Windows PowerShell\nProduct: Microsoft\u00ae Windows\u00ae Operating System\nCompany: Microsoft Corporation\nOriginalFileName: PowerShell.EXE\nCommandLine: \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -eNcOdEdCoMmAnD VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA==\nCurrentDirectory: C:\\WINDOWS\\system32\\\nUser: LAB\\noob.two\nLogonGuid: {289a23d5-80c9-6b19-bb03-2a0000000000}\nLogonId: 0x2A03BB\nTerminalSessionId: 1\nIntegrityLevel: Medium\nHashes: SHA1=E6A9F4477B2C5E4915A93524A00D85346C314182,MD5=72B6875643F7DAA7299362D10AA44E3A,SHA256=60C9B29843624DD8AF6B6A7B26147753BE6AEEF65098B9A503CC50850AFE410F,IMPHASH=D13BDC01ABFF6F56AD7B49B3F47C0DE2\nParentProcessGuid: {289a23d5-3854-6b28-2415-000000001600}\nParentProcessId: 1732\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \nParentUser: LAB\\noob.two",
+    "input": {
+      "type": "winlog"
+    },
+    "@timestamp": "2026-12-24T23:21:39.673Z",
+    "ecs": {
+      "version": "8.17.0"
+    },
+    "related": {
+      "user": [
+        "noob.two"
+      ],
+      "hash": [
+        "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "72b6875643f7daa7299362d10aa44e3a",
+        "d13bdc01abff6f56ad7b49b3f47c0de2"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "windows.sysmon_operational"
+    },
+    "host": {
+      "hostname": "DESKTOP-KK09OSV",
+      "os": {
+        "build": "26300.9711",
+        "kernel": "10.0.26100.9711 (WinBuild.160101.0800)",
+        "name": "Windows 11 Enterprise Evaluation",
+        "type": "windows",
+        "family": "windows",
+        "version": "10.0",
+        "platform": "windows"
+      },
+      "ip": [
+        "fe80::1463:b56c:6d2b:aa83",
+        "10.10.10.102"
+      ],
+      "name": "desktop-kk09osv",
+      "id": "289a23d5-0515-47bd-80d4-f502a0abee15",
+      "mac": [
+        "00-0C-29-7A-B3-37"
+      ],
+      "architecture": "x86_64"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-24T23:21:50Z",
+      "code": "1",
+      "provider": "Microsoft-Windows-Sysmon",
+      "created": "2026-12-24T23:21:41.094Z",
+      "kind": "event",
+      "action": "Process creation",
+      "category": [
+        "process"
+      ],
+      "type": [
+        "start"
+      ],
+      "dataset": "windows.sysmon_operational"
+    },
+    "user": {
+      "domain": "LAB",
+      "name": "noob.two",
+      "id": "S-1-5-18"
+    }
+  },
+  {
+    "agent": {
+      "name": "DESKTOP-KK09OSV",
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "ephemeral_id": "75045a6c-9c6c-44dd-832d-edb51f13a8c3",
+      "type": "filebeat",
+      "version": "8.17.10"
+    },
+    "process": {
+      "args": [
+        "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "/ec",
+        "VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+      ],
+      "parent": {
+        "args": [
+          "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        ],
+        "name": "powershell.exe",
+        "pid": 1732,
+        "args_count": 1,
+        "entity_id": "{289a23d5-3854-6b28-2415-000000001600}",
+        "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" "
+      },
+      "pe": {
+        "file_version": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "imphash": "d13bdc01abff6f56ad7b49b3f47c0de2",
+        "description": "Windows PowerShell",
+        "original_file_name": "PowerShell.EXE",
+        "company": "Microsoft Corporation"
+      },
+      "name": "powershell.exe",
+      "pid": 10860,
+      "working_directory": "C:\\WINDOWS\\system32\\",
+      "args_count": 3,
+      "entity_id": "{289a23d5-a900-6b2d-a617-000000001600}",
+      "hash": {
+        "sha1": "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "sha256": "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "md5": "72b6875643f7daa7299362d10aa44e3a"
+      },
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" /ec VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+    },
+    "winlog": {
+      "computer_name": "DESKTOP-KK09OSV.lab.local",
+      "process": {
+        "pid": 3536,
+        "thread": {
+          "id": 4760
+        }
+      },
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "event_data": {
+        "Company": "Microsoft Corporation",
+        "Description": "Windows PowerShell",
+        "LogonGuid": "{289a23d5-80c9-6b19-bb03-2a0000000000}",
+        "IntegrityLevel": "Medium",
+        "TerminalSessionId": "1",
+        "ParentUser": "LAB\\noob.two",
+        "Product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "LogonId": "0x2a03bb"
+      },
+      "opcode": "Info",
+      "version": 5,
+      "record_id": "38790",
+      "event_id": "1",
+      "task": "Process Create (rule: ProcessCreate)",
+      "provider_guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "api": "wineventlog",
+      "provider_name": "Microsoft-Windows-Sysmon",
+      "user": {
+        "identifier": "S-1-5-18",
+        "domain": "NT AUTHORITY",
+        "name": "SYSTEM",
+        "type": "User"
+      }
+    },
+    "log": {
+      "level": "information"
+    },
+    "elastic_agent": {
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "rule": {
+      "name": "technique_id=T1059.001,technique_name=PowerShell"
+    },
+    "message": "Process Create:\nRuleName: technique_id=T1059.001,technique_name=PowerShell\nUtcTime: 2026-12-24 23:21:36.266\nProcessGuid: {289a23d5-a900-6b2d-a617-000000001600}\nProcessId: 10860\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nFileVersion: 10.0.26100.9549 (WinBuild.160101.0800)\nDescription: Windows PowerShell\nProduct: Microsoft\u00ae Windows\u00ae Operating System\nCompany: Microsoft Corporation\nOriginalFileName: PowerShell.EXE\nCommandLine: \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" /ec VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA==\nCurrentDirectory: C:\\WINDOWS\\system32\\\nUser: LAB\\noob.two\nLogonGuid: {289a23d5-80c9-6b19-bb03-2a0000000000}\nLogonId: 0x2A03BB\nTerminalSessionId: 1\nIntegrityLevel: Medium\nHashes: SHA1=E6A9F4477B2C5E4915A93524A00D85346C314182,MD5=72B6875643F7DAA7299362D10AA44E3A,SHA256=60C9B29843624DD8AF6B6A7B26147753BE6AEEF65098B9A503CC50850AFE410F,IMPHASH=D13BDC01ABFF6F56AD7B49B3F47C0DE2\nParentProcessGuid: {289a23d5-3854-6b28-2415-000000001600}\nParentProcessId: 1732\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \nParentUser: LAB\\noob.two",
+    "input": {
+      "type": "winlog"
+    },
+    "@timestamp": "2026-12-24T23:21:36.266Z",
+    "ecs": {
+      "version": "8.17.0"
+    },
+    "related": {
+      "user": [
+        "noob.two"
+      ],
+      "hash": [
+        "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "72b6875643f7daa7299362d10aa44e3a",
+        "d13bdc01abff6f56ad7b49b3f47c0de2"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "windows.sysmon_operational"
+    },
+    "host": {
+      "hostname": "DESKTOP-KK09OSV",
+      "os": {
+        "build": "26300.9711",
+        "kernel": "10.0.26100.9711 (WinBuild.160101.0800)",
+        "name": "Windows 11 Enterprise Evaluation",
+        "type": "windows",
+        "family": "windows",
+        "version": "10.0",
+        "platform": "windows"
+      },
+      "ip": [
+        "fe80::1463:b56c:6d2b:aa83",
+        "10.10.10.102"
+      ],
+      "name": "desktop-kk09osv",
+      "id": "289a23d5-0515-47bd-80d4-f502a0abee15",
+      "mac": [
+        "00-0C-29-7A-B3-37"
+      ],
+      "architecture": "x86_64"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-24T23:21:38Z",
+      "code": "1",
+      "provider": "Microsoft-Windows-Sysmon",
+      "kind": "event",
+      "created": "2026-12-24T23:21:36.998Z",
+      "action": "Process creation",
+      "category": [
+        "process"
+      ],
+      "type": [
+        "start"
+      ],
+      "dataset": "windows.sysmon_operational"
+    },
+    "user": {
+      "domain": "LAB",
+      "name": "noob.two",
+      "id": "S-1-5-18"
+    }
+  },
+  {
+    "agent": {
+      "name": "DESKTOP-KK09OSV",
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "type": "filebeat",
+      "ephemeral_id": "75045a6c-9c6c-44dd-832d-edb51f13a8c3",
+      "version": "8.17.10"
+    },
+    "process": {
+      "args": [
+        "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-enco",
+        "VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+      ],
+      "parent": {
+        "args": [
+          "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        ],
+        "name": "powershell.exe",
+        "pid": 1732,
+        "args_count": 1,
+        "entity_id": "{289a23d5-3854-6b28-2415-000000001600}",
+        "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" "
+      },
+      "pe": {
+        "file_version": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "imphash": "d13bdc01abff6f56ad7b49b3f47c0de2",
+        "description": "Windows PowerShell",
+        "original_file_name": "PowerShell.EXE",
+        "company": "Microsoft Corporation"
+      },
+      "name": "powershell.exe",
+      "pid": 9408,
+      "working_directory": "C:\\WINDOWS\\system32\\",
+      "args_count": 3,
+      "entity_id": "{289a23d5-a8ff-6b2d-a517-000000001600}",
+      "hash": {
+        "sha1": "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "sha256": "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "md5": "72b6875643f7daa7299362d10aa44e3a"
+      },
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -enco VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+    },
+    "winlog": {
+      "computer_name": "DESKTOP-KK09OSV.lab.local",
+      "process": {
+        "pid": 3536,
+        "thread": {
+          "id": 4760
+        }
+      },
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "event_data": {
+        "Company": "Microsoft Corporation",
+        "LogonGuid": "{289a23d5-80c9-6b19-bb03-2a0000000000}",
+        "Description": "Windows PowerShell",
+        "TerminalSessionId": "1",
+        "IntegrityLevel": "Medium",
+        "Product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "ParentUser": "LAB\\noob.two",
+        "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "LogonId": "0x2a03bb"
+      },
+      "opcode": "Info",
+      "version": 5,
+      "record_id": "38776",
+      "event_id": "1",
+      "task": "Process Create (rule: ProcessCreate)",
+      "provider_guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "api": "wineventlog",
+      "provider_name": "Microsoft-Windows-Sysmon",
+      "user": {
+        "identifier": "S-1-5-18",
+        "domain": "NT AUTHORITY",
+        "name": "SYSTEM",
+        "type": "User"
+      }
+    },
+    "log": {
+      "level": "information"
+    },
+    "elastic_agent": {
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "rule": {
+      "name": "technique_id=T1059.001,technique_name=PowerShell"
+    },
+    "message": "Process Create:\nRuleName: technique_id=T1059.001,technique_name=PowerShell\nUtcTime: 2026-12-24 23:21:35.571\nProcessGuid: {289a23d5-a8ff-6b2d-a517-000000001600}\nProcessId: 9408\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nFileVersion: 10.0.26100.9549 (WinBuild.160101.0800)\nDescription: Windows PowerShell\nProduct: Microsoft\u00ae Windows\u00ae Operating System\nCompany: Microsoft Corporation\nOriginalFileName: PowerShell.EXE\nCommandLine: \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -enco VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA==\nCurrentDirectory: C:\\WINDOWS\\system32\\\nUser: LAB\\noob.two\nLogonGuid: {289a23d5-80c9-6b19-bb03-2a0000000000}\nLogonId: 0x2A03BB\nTerminalSessionId: 1\nIntegrityLevel: Medium\nHashes: SHA1=E6A9F4477B2C5E4915A93524A00D85346C314182,MD5=72B6875643F7DAA7299362D10AA44E3A,SHA256=60C9B29843624DD8AF6B6A7B26147753BE6AEEF65098B9A503CC50850AFE410F,IMPHASH=D13BDC01ABFF6F56AD7B49B3F47C0DE2\nParentProcessGuid: {289a23d5-3854-6b28-2415-000000001600}\nParentProcessId: 1732\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \nParentUser: LAB\\noob.two",
+    "input": {
+      "type": "winlog"
+    },
+    "@timestamp": "2026-12-24T23:21:35.571Z",
+    "ecs": {
+      "version": "8.17.0"
+    },
+    "related": {
+      "user": [
+        "noob.two"
+      ],
+      "hash": [
+        "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "72b6875643f7daa7299362d10aa44e3a",
+        "d13bdc01abff6f56ad7b49b3f47c0de2"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "windows.sysmon_operational"
+    },
+    "host": {
+      "hostname": "DESKTOP-KK09OSV",
+      "os": {
+        "build": "26300.9711",
+        "kernel": "10.0.26100.9711 (WinBuild.160101.0800)",
+        "name": "Windows 11 Enterprise Evaluation",
+        "family": "windows",
+        "type": "windows",
+        "version": "10.0",
+        "platform": "windows"
+      },
+      "ip": [
+        "fe80::1463:b56c:6d2b:aa83",
+        "10.10.10.102"
+      ],
+      "name": "desktop-kk09osv",
+      "id": "289a23d5-0515-47bd-80d4-f502a0abee15",
+      "mac": [
+        "00-0C-29-7A-B3-37"
+      ],
+      "architecture": "x86_64"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-24T23:21:38Z",
+      "code": "1",
+      "provider": "Microsoft-Windows-Sysmon",
+      "created": "2026-12-24T23:21:35.965Z",
+      "kind": "event",
+      "action": "Process creation",
+      "category": [
+        "process"
+      ],
+      "type": [
+        "start"
+      ],
+      "dataset": "windows.sysmon_operational"
+    },
+    "user": {
+      "domain": "LAB",
+      "name": "noob.two",
+      "id": "S-1-5-18"
+    }
+  },
+  {
+    "agent": {
+      "name": "DESKTOP-KK09OSV",
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "type": "filebeat",
+      "ephemeral_id": "75045a6c-9c6c-44dd-832d-edb51f13a8c3",
+      "version": "8.17.10"
+    },
+    "process": {
+      "args": [
+        "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-ENC",
+        "VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+      ],
+      "parent": {
+        "args": [
+          "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        ],
+        "name": "powershell.exe",
+        "pid": 1732,
+        "args_count": 1,
+        "entity_id": "{289a23d5-3854-6b28-2415-000000001600}",
+        "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" "
+      },
+      "pe": {
+        "file_version": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "imphash": "d13bdc01abff6f56ad7b49b3f47c0de2",
+        "description": "Windows PowerShell",
+        "original_file_name": "PowerShell.EXE",
+        "company": "Microsoft Corporation"
+      },
+      "name": "powershell.exe",
+      "pid": 1972,
+      "working_directory": "C:\\WINDOWS\\system32\\",
+      "args_count": 3,
+      "entity_id": "{289a23d5-a8fd-6b2d-a417-000000001600}",
+      "hash": {
+        "sha1": "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "sha256": "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "md5": "72b6875643f7daa7299362d10aa44e3a"
+      },
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -ENC VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+    },
+    "winlog": {
+      "computer_name": "DESKTOP-KK09OSV.lab.local",
+      "process": {
+        "pid": 3536,
+        "thread": {
+          "id": 4760
+        }
+      },
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "event_data": {
+        "Company": "Microsoft Corporation",
+        "LogonGuid": "{289a23d5-80c9-6b19-bb03-2a0000000000}",
+        "Description": "Windows PowerShell",
+        "IntegrityLevel": "Medium",
+        "TerminalSessionId": "1",
+        "ParentUser": "LAB\\noob.two",
+        "Product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "LogonId": "0x2a03bb"
+      },
+      "opcode": "Info",
+      "version": 5,
+      "record_id": "38762",
+      "task": "Process Create (rule: ProcessCreate)",
+      "event_id": "1",
+      "provider_guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "api": "wineventlog",
+      "provider_name": "Microsoft-Windows-Sysmon",
+      "user": {
+        "identifier": "S-1-5-18",
+        "domain": "NT AUTHORITY",
+        "name": "SYSTEM",
+        "type": "User"
+      }
+    },
+    "log": {
+      "level": "information"
+    },
+    "elastic_agent": {
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "rule": {
+      "name": "technique_id=T1059.001,technique_name=PowerShell"
+    },
+    "message": "Process Create:\nRuleName: technique_id=T1059.001,technique_name=PowerShell\nUtcTime: 2026-12-24 23:21:33.501\nProcessGuid: {289a23d5-a8fd-6b2d-a417-000000001600}\nProcessId: 1972\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nFileVersion: 10.0.26100.9549 (WinBuild.160101.0800)\nDescription: Windows PowerShell\nProduct: Microsoft\u00ae Windows\u00ae Operating System\nCompany: Microsoft Corporation\nOriginalFileName: PowerShell.EXE\nCommandLine: \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -ENC VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA==\nCurrentDirectory: C:\\WINDOWS\\system32\\\nUser: LAB\\noob.two\nLogonGuid: {289a23d5-80c9-6b19-bb03-2a0000000000}\nLogonId: 0x2A03BB\nTerminalSessionId: 1\nIntegrityLevel: Medium\nHashes: SHA1=E6A9F4477B2C5E4915A93524A00D85346C314182,MD5=72B6875643F7DAA7299362D10AA44E3A,SHA256=60C9B29843624DD8AF6B6A7B26147753BE6AEEF65098B9A503CC50850AFE410F,IMPHASH=D13BDC01ABFF6F56AD7B49B3F47C0DE2\nParentProcessGuid: {289a23d5-3854-6b28-2415-000000001600}\nParentProcessId: 1732\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \nParentUser: LAB\\noob.two",
+    "input": {
+      "type": "winlog"
+    },
+    "@timestamp": "2026-12-24T23:21:33.501Z",
+    "ecs": {
+      "version": "8.17.0"
+    },
+    "related": {
+      "user": [
+        "noob.two"
+      ],
+      "hash": [
+        "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "72b6875643f7daa7299362d10aa44e3a",
+        "d13bdc01abff6f56ad7b49b3f47c0de2"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "windows.sysmon_operational"
+    },
+    "host": {
+      "hostname": "DESKTOP-KK09OSV",
+      "os": {
+        "build": "26300.9711",
+        "kernel": "10.0.26100.9711 (WinBuild.160101.0800)",
+        "name": "Windows 11 Enterprise Evaluation",
+        "family": "windows",
+        "type": "windows",
+        "version": "10.0",
+        "platform": "windows"
+      },
+      "ip": [
+        "fe80::1463:b56c:6d2b:aa83",
+        "10.10.10.102"
+      ],
+      "name": "desktop-kk09osv",
+      "id": "289a23d5-0515-47bd-80d4-f502a0abee15",
+      "mac": [
+        "00-0C-29-7A-B3-37"
+      ],
+      "architecture": "x86_64"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-24T23:21:38Z",
+      "code": "1",
+      "provider": "Microsoft-Windows-Sysmon",
+      "created": "2026-12-24T23:21:34.913Z",
+      "kind": "event",
+      "action": "Process creation",
+      "category": [
+        "process"
+      ],
+      "type": [
+        "start"
+      ],
+      "dataset": "windows.sysmon_operational"
+    },
+    "user": {
+      "domain": "LAB",
+      "name": "noob.two",
+      "id": "S-1-5-18"
+    }
+  },
+  {
+    "agent": {
+      "name": "DESKTOP-KK09OSV",
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "type": "filebeat",
+      "ephemeral_id": "75045a6c-9c6c-44dd-832d-edb51f13a8c3",
+      "version": "8.17.10"
+    },
+    "process": {
+      "args": [
+        "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-EncodedCommand",
+        "VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+      ],
+      "parent": {
+        "args": [
+          "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        ],
+        "name": "powershell.exe",
+        "pid": 1732,
+        "args_count": 1,
+        "entity_id": "{289a23d5-3854-6b28-2415-000000001600}",
+        "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" "
+      },
+      "pe": {
+        "file_version": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "imphash": "d13bdc01abff6f56ad7b49b3f47c0de2",
+        "description": "Windows PowerShell",
+        "original_file_name": "PowerShell.EXE",
+        "company": "Microsoft Corporation"
+      },
+      "name": "powershell.exe",
+      "pid": 11108,
+      "working_directory": "C:\\WINDOWS\\system32\\",
+      "args_count": 4,
+      "entity_id": "{289a23d5-3a34-6b28-4b15-000000001600}",
+      "hash": {
+        "sha1": "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "sha256": "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "md5": "72b6875643f7daa7299362d10aa44e3a"
+      },
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+    },
+    "winlog": {
+      "computer_name": "DESKTOP-KK09OSV.lab.local",
+      "process": {
+        "pid": 3536,
+        "thread": {
+          "id": 4760
+        }
+      },
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "event_data": {
+        "Company": "Microsoft Corporation",
+        "Description": "Windows PowerShell",
+        "LogonGuid": "{289a23d5-80c9-6b19-bb03-2a0000000000}",
+        "IntegrityLevel": "Medium",
+        "TerminalSessionId": "1",
+        "Product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "ParentUser": "LAB\\noob.two",
+        "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "LogonId": "0x2a03bb"
+      },
+      "opcode": "Info",
+      "version": 5,
+      "record_id": "37041",
+      "task": "Image loaded (rule: ImageLoad)",
+      "event_id": "1",
+      "provider_guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "api": "wineventlog",
+      "provider_name": "Microsoft-Windows-Sysmon",
+      "user": {
+        "identifier": "S-1-5-18",
+        "domain": "NT AUTHORITY",
+        "name": "SYSTEM",
+        "type": "User"
+      }
+    },
+    "log": {
+      "level": "information"
+    },
+    "elastic_agent": {
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "rule": {
+      "name": "technique_id=T1059.001,technique_name=PowerShell"
+    },
+    "message": "Process Create:\nRuleName: technique_id=T1059.001,technique_name=PowerShell\nUtcTime: 2026-12-20 20:27:32.743\nProcessGuid: {289a23d5-3a34-6b28-4b15-000000001600}\nProcessId: 11108\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nFileVersion: 10.0.26100.9549 (WinBuild.160101.0800)\nDescription: Windows PowerShell\nProduct: Microsoft\u00ae Windows\u00ae Operating System\nCompany: Microsoft Corporation\nOriginalFileName: PowerShell.EXE\nCommandLine: \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA==\nCurrentDirectory: C:\\WINDOWS\\system32\\\nUser: LAB\\noob.two\nLogonGuid: {289a23d5-80c9-6b19-bb03-2a0000000000}\nLogonId: 0x2A03BB\nTerminalSessionId: 1\nIntegrityLevel: Medium\nHashes: SHA1=E6A9F4477B2C5E4915A93524A00D85346C314182,MD5=72B6875643F7DAA7299362D10AA44E3A,SHA256=60C9B29843624DD8AF6B6A7B26147753BE6AEEF65098B9A503CC50850AFE410F,IMPHASH=D13BDC01ABFF6F56AD7B49B3F47C0DE2\nParentProcessGuid: {289a23d5-3854-6b28-2415-000000001600}\nParentProcessId: 1732\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \nParentUser: LAB\\noob.two",
+    "input": {
+      "type": "winlog"
+    },
+    "@timestamp": "2026-12-20T20:27:32.743Z",
+    "ecs": {
+      "version": "8.17.0"
+    },
+    "related": {
+      "user": [
+        "noob.two"
+      ],
+      "hash": [
+        "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "72b6875643f7daa7299362d10aa44e3a",
+        "d13bdc01abff6f56ad7b49b3f47c0de2"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "windows.sysmon_operational"
+    },
+    "host": {
+      "hostname": "DESKTOP-KK09OSV",
+      "os": {
+        "build": "26300.9711",
+        "kernel": "10.0.26100.9711 (WinBuild.160101.0800)",
+        "name": "Windows 11 Enterprise Evaluation",
+        "family": "windows",
+        "type": "windows",
+        "version": "10.0",
+        "platform": "windows"
+      },
+      "ip": [
+        "fe80::1463:b56c:6d2b:aa83",
+        "10.10.10.102"
+      ],
+      "name": "desktop-kk09osv",
+      "id": "289a23d5-0515-47bd-80d4-f502a0abee15",
+      "mac": [
+        "00-0C-29-7A-B3-37"
+      ],
+      "architecture": "x86_64"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-20T20:27:36Z",
+      "code": "1",
+      "provider": "Microsoft-Windows-Sysmon",
+      "created": "2026-12-20T20:27:33.884Z",
+      "kind": "event",
+      "action": "Process creation",
+      "category": [
+        "process"
+      ],
+      "type": [
+        "start"
+      ],
+      "dataset": "windows.sysmon_operational"
+    },
+    "user": {
+      "domain": "LAB",
+      "name": "noob.two",
+      "id": "S-1-5-18"
+    }
+  },
+  {
+    "agent": {
+      "name": "DESKTOP-KK09OSV",
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "type": "filebeat",
+      "ephemeral_id": "75045a6c-9c6c-44dd-832d-edb51f13a8c3",
+      "version": "8.17.10"
+    },
+    "process": {
+      "args": [
+        "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-EncodedCommand",
+        "VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+      ],
+      "parent": {
+        "args": [
+          "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        ],
+        "name": "powershell.exe",
+        "pid": 7676,
+        "args_count": 1,
+        "entity_id": "{289a23d5-f57d-6b26-6b13-000000001600}",
+        "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" "
+      },
+      "pe": {
+        "file_version": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "imphash": "d13bdc01abff6f56ad7b49b3f47c0de2",
+        "description": "Windows PowerShell",
+        "original_file_name": "PowerShell.EXE",
+        "company": "Microsoft Corporation"
+      },
+      "name": "powershell.exe",
+      "pid": 2400,
+      "working_directory": "C:\\WINDOWS\\system32\\",
+      "args_count": 4,
+      "entity_id": "{289a23d5-2519-6b28-c714-000000001600}",
+      "hash": {
+        "sha1": "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "sha256": "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "md5": "72b6875643f7daa7299362d10aa44e3a"
+      },
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+    },
+    "winlog": {
+      "computer_name": "DESKTOP-KK09OSV.lab.local",
+      "process": {
+        "pid": 3536,
+        "thread": {
+          "id": 4760
+        }
+      },
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "event_data": {
+        "Company": "Microsoft Corporation",
+        "Description": "Windows PowerShell",
+        "LogonGuid": "{289a23d5-f57d-6b26-e3f2-2a0700000000}",
+        "TerminalSessionId": "1",
+        "IntegrityLevel": "High",
+        "Product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "ParentUser": "LAB\\Administrator",
+        "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "LogonId": "0x72af2e3"
+      },
+      "opcode": "Info",
+      "version": 5,
+      "record_id": "36702",
+      "event_id": "1",
+      "task": "Process Create (rule: ProcessCreate)",
+      "provider_guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "api": "wineventlog",
+      "provider_name": "Microsoft-Windows-Sysmon",
+      "user": {
+        "identifier": "S-1-5-18",
+        "domain": "NT AUTHORITY",
+        "name": "SYSTEM",
+        "type": "User"
+      }
+    },
+    "log": {
+      "level": "information"
+    },
+    "elastic_agent": {
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "rule": {
+      "name": "technique_id=T1059.001,technique_name=PowerShell"
+    },
+    "message": "Process Create:\nRuleName: technique_id=T1059.001,technique_name=PowerShell\nUtcTime: 2026-12-20 18:57:29.588\nProcessGuid: {289a23d5-2519-6b28-c714-000000001600}\nProcessId: 2400\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nFileVersion: 10.0.26100.9549 (WinBuild.160101.0800)\nDescription: Windows PowerShell\nProduct: Microsoft\u00ae Windows\u00ae Operating System\nCompany: Microsoft Corporation\nOriginalFileName: PowerShell.EXE\nCommandLine: \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA==\nCurrentDirectory: C:\\WINDOWS\\system32\\\nUser: LAB\\Administrator\nLogonGuid: {289a23d5-f57d-6b26-e3f2-2a0700000000}\nLogonId: 0x72AF2E3\nTerminalSessionId: 1\nIntegrityLevel: High\nHashes: SHA1=E6A9F4477B2C5E4915A93524A00D85346C314182,MD5=72B6875643F7DAA7299362D10AA44E3A,SHA256=60C9B29843624DD8AF6B6A7B26147753BE6AEEF65098B9A503CC50850AFE410F,IMPHASH=D13BDC01ABFF6F56AD7B49B3F47C0DE2\nParentProcessGuid: {289a23d5-f57d-6b26-6b13-000000001600}\nParentProcessId: 7676\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \nParentUser: LAB\\Administrator",
+    "input": {
+      "type": "winlog"
+    },
+    "@timestamp": "2026-12-20T18:57:29.588Z",
+    "ecs": {
+      "version": "8.17.0"
+    },
+    "related": {
+      "user": [
+        "Administrator"
+      ],
+      "hash": [
+        "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "72b6875643f7daa7299362d10aa44e3a",
+        "d13bdc01abff6f56ad7b49b3f47c0de2"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "windows.sysmon_operational"
+    },
+    "host": {
+      "hostname": "DESKTOP-KK09OSV",
+      "os": {
+        "build": "26300.9711",
+        "kernel": "10.0.26100.9711 (WinBuild.160101.0800)",
+        "name": "Windows 11 Enterprise Evaluation",
+        "type": "windows",
+        "family": "windows",
+        "version": "10.0",
+        "platform": "windows"
+      },
+      "ip": [
+        "fe80::1463:b56c:6d2b:aa83",
+        "10.10.10.102"
+      ],
+      "name": "desktop-kk09osv",
+      "id": "289a23d5-0515-47bd-80d4-f502a0abee15",
+      "mac": [
+        "00-0C-29-7A-B3-37"
+      ],
+      "architecture": "x86_64"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-20T18:57:39Z",
+      "code": "1",
+      "provider": "Microsoft-Windows-Sysmon",
+      "kind": "event",
+      "created": "2026-12-20T18:57:31.336Z",
+      "action": "Process creation",
+      "category": [
+        "process"
+      ],
+      "type": [
+        "start"
+      ],
+      "dataset": "windows.sysmon_operational"
+    },
+    "user": {
+      "domain": "LAB",
+      "name": "Administrator",
+      "id": "S-1-5-18"
+    }
+  },
+  {
+    "agent": {
+      "name": "DESKTOP-KK09OSV",
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "type": "filebeat",
+      "ephemeral_id": "75045a6c-9c6c-44dd-832d-edb51f13a8c3",
+      "version": "8.17.10"
+    },
+    "process": {
+      "args": [
+        "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-EncodedCommand",
+        "VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+      ],
+      "parent": {
+        "args": [
+          "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        ],
+        "name": "powershell.exe",
+        "pid": 7676,
+        "args_count": 1,
+        "entity_id": "{289a23d5-f57d-6b26-6b13-000000001600}",
+        "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" "
+      },
+      "pe": {
+        "file_version": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "imphash": "d13bdc01abff6f56ad7b49b3f47c0de2",
+        "description": "Windows PowerShell",
+        "original_file_name": "PowerShell.EXE",
+        "company": "Microsoft Corporation"
+      },
+      "name": "powershell.exe",
+      "pid": 6284,
+      "working_directory": "C:\\WINDOWS\\system32\\",
+      "args_count": 4,
+      "entity_id": "{289a23d5-ff13-6b26-b813-000000001600}",
+      "hash": {
+        "sha1": "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "sha256": "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "md5": "72b6875643f7daa7299362d10aa44e3a"
+      },
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+    },
+    "winlog": {
+      "computer_name": "DESKTOP-KK09OSV.lab.local",
+      "process": {
+        "pid": 3536,
+        "thread": {
+          "id": 4760
+        }
+      },
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "event_data": {
+        "Company": "Microsoft Corporation",
+        "LogonGuid": "{289a23d5-f57d-6b26-e3f2-2a0700000000}",
+        "Description": "Windows PowerShell",
+        "TerminalSessionId": "1",
+        "IntegrityLevel": "High",
+        "Product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "ParentUser": "LAB\\Administrator",
+        "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "LogonId": "0x72af2e3"
+      },
+      "opcode": "Info",
+      "version": 5,
+      "record_id": "36017",
+      "event_id": "1",
+      "task": "Registry value set (rule: RegistryEvent)",
+      "provider_guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "api": "wineventlog",
+      "provider_name": "Microsoft-Windows-Sysmon",
+      "user": {
+        "identifier": "S-1-5-18",
+        "domain": "NT AUTHORITY",
+        "name": "SYSTEM",
+        "type": "User"
+      }
+    },
+    "log": {
+      "level": "information"
+    },
+    "elastic_agent": {
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "rule": {
+      "name": "technique_id=T1059.001,technique_name=PowerShell"
+    },
+    "message": "Process Create:\nRuleName: technique_id=T1059.001,technique_name=PowerShell\nUtcTime: 2026-12-19 22:02:59.706\nProcessGuid: {289a23d5-ff13-6b26-b813-000000001600}\nProcessId: 6284\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nFileVersion: 10.0.26100.9549 (WinBuild.160101.0800)\nDescription: Windows PowerShell\nProduct: Microsoft\u00ae Windows\u00ae Operating System\nCompany: Microsoft Corporation\nOriginalFileName: PowerShell.EXE\nCommandLine: \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA==\nCurrentDirectory: C:\\WINDOWS\\system32\\\nUser: LAB\\Administrator\nLogonGuid: {289a23d5-f57d-6b26-e3f2-2a0700000000}\nLogonId: 0x72AF2E3\nTerminalSessionId: 1\nIntegrityLevel: High\nHashes: SHA1=E6A9F4477B2C5E4915A93524A00D85346C314182,MD5=72B6875643F7DAA7299362D10AA44E3A,SHA256=60C9B29843624DD8AF6B6A7B26147753BE6AEEF65098B9A503CC50850AFE410F,IMPHASH=D13BDC01ABFF6F56AD7B49B3F47C0DE2\nParentProcessGuid: {289a23d5-f57d-6b26-6b13-000000001600}\nParentProcessId: 7676\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \nParentUser: LAB\\Administrator",
+    "input": {
+      "type": "winlog"
+    },
+    "@timestamp": "2026-12-19T22:02:59.706Z",
+    "ecs": {
+      "version": "8.17.0"
+    },
+    "related": {
+      "user": [
+        "Administrator"
+      ],
+      "hash": [
+        "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "72b6875643f7daa7299362d10aa44e3a",
+        "d13bdc01abff6f56ad7b49b3f47c0de2"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "windows.sysmon_operational"
+    },
+    "host": {
+      "hostname": "DESKTOP-KK09OSV",
+      "os": {
+        "build": "26300.9711",
+        "kernel": "10.0.26100.9711 (WinBuild.160101.0800)",
+        "name": "Windows 11 Enterprise Evaluation",
+        "type": "windows",
+        "family": "windows",
+        "version": "10.0",
+        "platform": "windows"
+      },
+      "ip": [
+        "fe80::1463:b56c:6d2b:aa83",
+        "10.10.10.102"
+      ],
+      "name": "desktop-kk09osv",
+      "id": "289a23d5-0515-47bd-80d4-f502a0abee15",
+      "mac": [
+        "00-0C-29-7A-B3-37"
+      ],
+      "architecture": "x86_64"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-19T22:03:09Z",
+      "code": "1",
+      "provider": "Microsoft-Windows-Sysmon",
+      "kind": "event",
+      "created": "2026-12-19T22:03:01.145Z",
+      "action": "Process creation",
+      "category": [
+        "process"
+      ],
+      "type": [
+        "start"
+      ],
+      "dataset": "windows.sysmon_operational"
+    },
+    "user": {
+      "domain": "LAB",
+      "name": "Administrator",
+      "id": "S-1-5-18"
+    }
+  },
+  {
+    "agent": {
+      "name": "DESKTOP-KK09OSV",
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "type": "filebeat",
+      "ephemeral_id": "ea6416c3-8025-4725-97bb-23f2008a917a",
+      "version": "8.17.10"
+    },
+    "process": {
+      "args": [
+        "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-EncodedCommand",
+        "VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+      ],
+      "parent": {
+        "args": [
+          "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        ],
+        "name": "powershell.exe",
+        "pid": 10552,
+        "args_count": 1,
+        "entity_id": "{289a23d5-7fa5-6b21-fc0a-000000001600}",
+        "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" "
+      },
+      "pe": {
+        "file_version": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "imphash": "d13bdc01abff6f56ad7b49b3f47c0de2",
+        "description": "Windows PowerShell",
+        "original_file_name": "PowerShell.EXE",
+        "company": "Microsoft Corporation"
+      },
+      "name": "powershell.exe",
+      "pid": 5496,
+      "working_directory": "C:\\WINDOWS\\system32\\",
+      "args_count": 4,
+      "entity_id": "{289a23d5-7fb3-6b21-030b-000000001600}",
+      "hash": {
+        "sha1": "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "sha256": "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "md5": "72b6875643f7daa7299362d10aa44e3a"
+      },
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "command_line": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA=="
+    },
+    "winlog": {
+      "computer_name": "DESKTOP-KK09OSV.lab.local",
+      "process": {
+        "pid": 3536,
+        "thread": {
+          "id": 4760
+        }
+      },
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "event_data": {
+        "Company": "Microsoft Corporation",
+        "Description": "Windows PowerShell",
+        "LogonGuid": "{289a23d5-80c9-6b19-bb03-2a0000000000}",
+        "IntegrityLevel": "Medium",
+        "TerminalSessionId": "1",
+        "ParentUser": "LAB\\noob.two",
+        "Product": "Microsoft\u00ae Windows\u00ae Operating System",
+        "FileVersion": "10.0.26100.9549 (WinBuild.160101.0800)",
+        "LogonId": "0x2a03bb"
+      },
+      "opcode": "Info",
+      "version": 5,
+      "record_id": "29851",
+      "event_id": "1",
+      "task": "Process Create (rule: ProcessCreate)",
+      "provider_guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+      "api": "wineventlog",
+      "provider_name": "Microsoft-Windows-Sysmon",
+      "user": {
+        "identifier": "S-1-5-18",
+        "domain": "NT AUTHORITY",
+        "name": "SYSTEM",
+        "type": "User"
+      }
+    },
+    "log": {
+      "level": "information"
+    },
+    "elastic_agent": {
+      "id": "1081afc9-a9a5-4fce-8ef8-fa32ff286165",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "rule": {
+      "name": "technique_id=T1059.001,technique_name=PowerShell"
+    },
+    "message": "Process Create:\nRuleName: technique_id=T1059.001,technique_name=PowerShell\nUtcTime: 2026-12-15 17:58:11.053\nProcessGuid: {289a23d5-7fb3-6b21-030b-000000001600}\nProcessId: 5496\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nFileVersion: 10.0.26100.9549 (WinBuild.160101.0800)\nDescription: Windows PowerShell\nProduct: Microsoft\u00ae Windows\u00ae Operating System\nCompany: Microsoft Corporation\nOriginalFileName: PowerShell.EXE\nCommandLine: \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAByAHUAbABlAHcAcgBpAGcAaAB0AA==\nCurrentDirectory: C:\\WINDOWS\\system32\\\nUser: LAB\\noob.two\nLogonGuid: {289a23d5-80c9-6b19-bb03-2a0000000000}\nLogonId: 0x2A03BB\nTerminalSessionId: 1\nIntegrityLevel: Medium\nHashes: SHA1=E6A9F4477B2C5E4915A93524A00D85346C314182,MD5=72B6875643F7DAA7299362D10AA44E3A,SHA256=60C9B29843624DD8AF6B6A7B26147753BE6AEEF65098B9A503CC50850AFE410F,IMPHASH=D13BDC01ABFF6F56AD7B49B3F47C0DE2\nParentProcessGuid: {289a23d5-7fa5-6b21-fc0a-000000001600}\nParentProcessId: 10552\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" \nParentUser: LAB\\noob.two",
+    "input": {
+      "type": "winlog"
+    },
+    "@timestamp": "2026-12-15T17:58:11.053Z",
+    "ecs": {
+      "version": "8.17.0"
+    },
+    "related": {
+      "user": [
+        "noob.two"
+      ],
+      "hash": [
+        "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f",
+        "e6a9f4477b2c5e4915a93524a00d85346c314182",
+        "72b6875643f7daa7299362d10aa44e3a",
+        "d13bdc01abff6f56ad7b49b3f47c0de2"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "windows.sysmon_operational"
+    },
+    "host": {
+      "hostname": "DESKTOP-KK09OSV",
+      "os": {
+        "build": "26300.9711",
+        "kernel": "10.0.26100.9711 (WinBuild.160101.0800)",
+        "name": "Windows 11 Enterprise Evaluation",
+        "type": "windows",
+        "family": "windows",
+        "version": "10.0",
+        "platform": "windows"
+      },
+      "ip": [
+        "fe80::1463:b56c:6d2b:aa83",
+        "10.10.10.102"
+      ],
+      "name": "desktop-kk09osv",
+      "id": "289a23d5-0515-47bd-80d4-f502a0abee15",
+      "mac": [
+        "00-0C-29-7A-B3-37"
+      ],
+      "architecture": "x86_64"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-15T17:58:21Z",
+      "code": "1",
+      "provider": "Microsoft-Windows-Sysmon",
+      "created": "2026-12-15T17:58:12.261Z",
+      "kind": "event",
+      "action": "Process creation",
+      "category": [
+        "process"
+      ],
+      "type": [
+        "start"
+      ],
+      "dataset": "windows.sysmon_operational"
+    },
+    "user": {
+      "domain": "LAB",
+      "name": "noob.two",
+      "id": "S-1-5-18"
+    }
+  }
+]
