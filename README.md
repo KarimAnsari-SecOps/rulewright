@@ -97,6 +97,7 @@ uv run servers/list_tools.py      # import both servers and print their tools; C
 |---|---|---|
 | [Admin share mounted via net.exe](rules/lateral_movement/net_use_admin_share.yml) | [T1021.002](https://attack.mitre.org/techniques/T1021/002/) SMB/Windows Admin Shares | test, deployed enabled |
 | [Non-admin user network logon to domain controller](rules/lateral_movement/non_admin_dc_logon.yml) | [T1021](https://attack.mitre.org/techniques/T1021/) Remote Services | experimental, deployed disabled |
+| [PowerShell launched with an encoded command](rules/execution/powershell_encoded_command.yml) | [T1059.001](https://attack.mitre.org/techniques/T1059/001/) PowerShell | test, deployed enabled; drafted by the detection agent |
 
 ## MCP servers
 
@@ -124,7 +125,7 @@ A third server that would run attack techniques on the range is deliberately not
 - [x] Protected `production` environment, Tailscale-joined runner, deploy to the Kibana rules API
 - [ ] Infrastructure as code for the range and SIEM
 - [x] MCP servers: read-only SIEM server (search, field mapping, rule preview, fixture export) and credential-free intel server (ATT&CK detection strategies, CISA KEV, rule index), tested with MCP Inspector
-- [ ] Detection agent: technique in, Sigma rule drafted from real events, previewed, fixtures exported, pull request opened
+- [x] Detection agent: technique in, Sigma rule drafted from real events, previewed, fixtures exported, pull request opened
 - [ ] Lab server for allowlisted attack stimulus — deferred by design; a human runs the technique
 
 ## Notes from the build

@@ -1,6 +1,6 @@
 title: PowerShell Launched with an Encoded Command
 id: 5c0d7e4a-8b1f-4e0e-9a63-2f7d1b9c4e58
-status: experimental
+status: test
 description: |
     Detects powershell.exe or pwsh.exe started with an encoded command argument followed by a
     base64 blob. PowerShell accepts the parameter abbreviated, in any letter case and with
