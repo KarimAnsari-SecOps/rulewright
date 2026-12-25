@@ -11,7 +11,7 @@ variable "sandbox_account_id" {
 variable "budget_email" {
   description = "Where budget alerts go. Set with TF_VAR_budget_email; never committed."
   type        = string
-  sensitive = true
+  sensitive   = true
 }
 
 variable "monthly_budget_usd" {
