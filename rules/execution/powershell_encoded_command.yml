@@ -10,6 +10,7 @@ description: |
     "C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe"; observed spellings are
     -EncodedCommand, -ENC, -enco, /ec and -eNcOdEdCoMmAnD. Encoded commands hide script content
     from simple command-line inspection and are common in malware and living-off-the-land tooling.
+    Scripts run with -File or piped through stdin are not covered; that needs script block logging (4104).
 investigation_guide: |
     1. Decode the base64 argument (UTF-16LE) and read what it runs. Obfuscated or download-and-execute content is a strong lead.
     2. Check the parent process. An interactive PowerShell, Office app, script host, browser or services.exe parent is more suspicious than a known management agent.
@@ -37,7 +38,8 @@ detection:
         - OriginalFileName:
               - 'PowerShell.EXE'
               - 'pwsh.dll'
-    selection_encoded_arg:
-        CommandLine|re: '.*[ ][-/]([Ee][Nn][Cc][A-Za-z]*|[Ee][Cc]|[Ee])[ ]+[A-Za-z0-9+/=]{20,}.*'
+    selection_flag:
+        # Any prefix of -EncodedCommand, or the -ec alias, in any case, after -, /, or a Unicode dash.
+        - CommandLine|re: '.*[ ][-/–—―]([Ee]([Nn]([Cc]([Oo]([Dd]([Ee]([Dd]([Cc]([Oo]([Mm]([Mm]([Aa]([Nn]([Dd])?)?)?)?)?)?)?)?)?)?)?)?)?|[Ee][Cc])[ ].*'
     condition: all of selection_*
 level: medium
