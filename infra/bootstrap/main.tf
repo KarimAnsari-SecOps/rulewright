@@ -3,6 +3,10 @@ data "aws_caller_identity" "current" {}
 # ---- Terraform state bucket ----
 
 resource "aws_s3_bucket" "tfstate" {
+  #checkov:skip=CKV_AWS_144:Single-region lab; versioning covers state recovery and replication would double cost.
+  #checkov:skip=CKV_AWS_145:SSE-S3 is enough for state here; a customer-managed KMS key adds $1/month for no lab benefit.
+  #checkov:skip=CKV_AWS_18:Access logs would need a second bucket; revisit with S3 data events on the trail.
+  #checkov:skip=CKV2_AWS_62:Nothing consumes events from the state bucket.
   bucket = "rulewright-tfstate-${data.aws_caller_identity.current.account_id}"
 
   lifecycle {
