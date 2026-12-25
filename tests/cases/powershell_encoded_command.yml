@@ -1,0 +1,6 @@
+rule: rules/execution/powershell_encoded_command.yml
+fixtures:
+  - file: tests/fixtures/attack_powershell_encoded_command.json
+    expect: all
+  - file: tests/fixtures/benign_powershell_encoded_command.json
+    expect: none
