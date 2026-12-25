@@ -27,6 +27,8 @@ These rules come from mistakes already made in this repo. Follow them exactly; w
 - Include known proxies and helpers: `net.exe` hands some subcommands to `net1.exe`; attackers can call `net1.exe` directly. Check the lab events for the child process before deciding.
 - Backslashes in values are literal unless followed by a wildcard: `'\\?$'` means backslash, any one character, dollar sign.
 - When a program accepts the same argument abbreviated, in any letter case, or with a different prefix character (PowerShell's `-EncodedCommand` also works as `-enc`, `-ENC`, `-e`, `/ec`), match it with `CommandLine|re` instead of a list of `contains` strings. `process.command_line` is case-sensitive, so a list only catches the spellings someone thought of. Write one character class per letter (`[Ee][Nn][Cc]`), write spaces as `[ ]`, and start and end the pattern with `.*`. Never use `(?i)`: Elasticsearch accepts it and the rule then matches nothing. Prove the pattern with `preview_rule` against attack events that use at least two different spellings.
+- Cover every spelling the program accepts. Do not leave a working variant out because it is rare: an attacker who reads the rule only needs the one you skipped.
+- Do not add a condition (payload length, argument position) unless a benign fixture shows it is needed. Each extra condition is another way to miss.
 
 ## 4. Structure
 
