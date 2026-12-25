@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stack: [bootstrap]
+        stack: [bootstrap, sandbox]
     defaults:
       run:
         shell: bash
