@@ -1,5 +1,7 @@
 locals {
-  github_repo = "KarimAnsari-SecOps/rulewright"
+  # GitHub's OIDC subject carries immutable owner and repo IDs as well as the names, so a
+  # deleted-and-recreated repo with the same name can't inherit this trust. IDs are public.
+  github_repo_sub = "repo:KarimAnsari-SecOps@337925769/rulewright@1445139441"
 }
 
 # Lets GitHub Actions exchange its per-run OIDC token for AWS credentials. No stored keys.
@@ -27,7 +29,7 @@ data "aws_iam_policy_document" "plan_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${local.github_repo}:pull_request"]
+      values   = ["${local.github_repo_sub}:pull_request"]
     }
   }
 }
