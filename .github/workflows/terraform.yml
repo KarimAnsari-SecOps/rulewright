@@ -31,6 +31,7 @@ jobs:
       TF_INPUT: "false"
       TF_VAR_sandbox_account_id: ${{ secrets.TF_VAR_SANDBOX_ACCOUNT_ID }}
       TF_VAR_budget_email: ${{ secrets.TF_VAR_BUDGET_EMAIL }}
+      TF_VAR_siem_role_arn: ${{ secrets.TF_VAR_SIEM_ROLE_ARN }}
     steps:
       - name: Check out repo
         uses: actions/checkout@v6
