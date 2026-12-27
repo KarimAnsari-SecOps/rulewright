@@ -20,6 +20,8 @@ investigation_guide: |
   5. Pivot on the access key ID and source IP: review DeleteTrail, UpdateTrail,
      PutEventSelectors, IAM and data access calls before and after, in all regions.
      Events during the gap may be missing from this trail.
+     CloudTrail Event history still records management events for 90 days in each
+     region, even while a trail is stopped, so check there for the gap.
 author: Karim Ansari
 date: 2026-12-27
 references:
