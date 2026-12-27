@@ -44,6 +44,8 @@ def build_bundle() -> list[dict]:
         r["severity"] = SEVERITY.get(r["severity"], "low")
         r["from"] = f"now-{INTERVAL_MIN + LOOKBACK_MIN}m"
         r["meta"] = {"from": f"{LOOKBACK_MIN}m"}
+        # CloudTrail can arrive 15+ minutes after the event. Search by arrival time so late events are not missed.
+        r["timestamp_override"] = "event.ingested"
         r["tags"] = sorted(set(r["tags"]) | {"rulewright", "sigma"})
         r["enabled"] = status[r["rule_id"]] in ENABLED_STATUSES
         if r["rule_id"] in guides:
