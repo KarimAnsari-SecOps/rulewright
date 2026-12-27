@@ -1,0 +1,6 @@
+rule: rules/defense_impairment/cloudtrail_logging_stopped.yml
+fixtures:
+  - file: tests/fixtures/attack_cloudtrail_logging_stopped.json
+    expect: all
+  - file: tests/fixtures/benign_cloudtrail_logging_stopped.json
+    expect: none
