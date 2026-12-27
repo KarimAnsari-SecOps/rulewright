@@ -8,8 +8,8 @@ What it does:
      exactly as the production integrations map them (host.name is keyword, etc.).
   2. Bulk-loads every fixture referenced by tests/cases/*.yml into the data stream each
      document names in its data_stream.* fields, remembering which _ids came from which file.
-  3. Converts each rule with the same backend and pipeline used for deployment
-     (Lucene backend, ecs_windows pipeline) and runs it as Kibana would (query_string).
+  3. Converts each rule with the same backend and pipelines used for deployment
+     (sigma_backend.py) and runs it as Kibana would (query_string).
   4. Asserts per fixture: 'all' events match, 'none' match, or exactly n match.
   5. Reports, for each filter_* block in a rule, how many benign events it actually
      suppresses. A filter nothing exercises is a filter nobody will notice breaking.
@@ -25,11 +25,10 @@ from urllib.parse import urlparse
 
 import requests
 import yaml
-from sigma.backends.elasticsearch import LuceneBackend
 from sigma.collection import SigmaCollection
-from sigma.pipelines.elasticsearch import ecs_windows
-from sigma.pipelines.sysmon import sysmon_pipeline
 from sigma.rule import SigmaRule
+
+from sigma_backend import make_backend
 
 RULES_DIR, CASES_DIR, FIXTURES_DIR, MAPPINGS_DIR = "rules", "tests/cases", "tests/fixtures", "tests/mappings"
 
@@ -44,11 +43,6 @@ class ES:
         if r.status_code not in ok:
             sys.exit(f"{method} {path} -> HTTP {r.status_code}: {r.text[:500]}")
         return r.json() if r.text else {}
-
-
-def backend() -> LuceneBackend:
-    # A fresh backend per conversion: the pipeline mutates the rules it processes.
-        return LuceneBackend(processing_pipeline=sysmon_pipeline() + ecs_windows())
 
 
 def install_mappings(es: ES) -> list[str]:
@@ -107,7 +101,7 @@ def load_fixtures(es: ES, files: list[str]) -> dict[str, list[str]]:
 
 
 def convert(rule_path: str) -> str:
-    queries = backend().convert(SigmaCollection.load_ruleset([rule_path]))
+    queries = make_backend().convert(SigmaCollection.load_ruleset([rule_path]))
     if len(queries) != 1:
         sys.exit(f"{rule_path}: expected one query, got {len(queries)}")
     return queries[0]
@@ -124,7 +118,7 @@ def filter_queries(rule_path: str) -> dict[str, str]:
     out = {}
     for name in [k for k in det if k.startswith("filter")]:
         variant = dict(doc, detection=dict(det, condition=f"selection and {name}"))
-        out[name] = backend().convert_rule(SigmaRule.from_dict(variant))[0]
+        out[name] = make_backend().convert_rule(SigmaRule.from_dict(variant))[0]
     return out
 
 

@@ -18,12 +18,12 @@ You can read the repository and use the `rulewright-siem` and `rulewright-intel`
 ## 2. Understand the technique
 
 - `lookup_technique`. Read the detection strategy's analytics and their log sources: they say which telemetry should see this (for example Sysmon EventCode=1).
-- If none of those log sources exist in the lab (see `get_fields` data streams: Sysmon operational and the Security log), stop and report the telemetry gap instead of writing a rule against data that is not collected.
+- If none of those log sources exist in the lab (see `get_fields` data streams: Sysmon operational, the Security log and AWS CloudTrail), stop and report the telemetry gap instead of writing a rule against data that is not collected.
 
 ## 3. Look at the lab's real events
 
 - Ask the human which time window holds the attack run if it is not given. Never guess that an event is the attack.
-- `search_events` for the technique's activity over that window (start broad: data stream, event code, process name), then narrow until you can point at the exact attack events by timestamp, host, user and command line.
+- `search_events` for the technique's activity over that window (start broad: data stream, then event code and process name, or `event.provider` and `event.action` for CloudTrail), then narrow until you can point at the exact attack events by timestamp, host, user and command line.
 - Search the same pattern across the last 14 days without the attack window to see what benign activity looks like. Those events are your near-misses.
 
 ## 4. Draft the rule

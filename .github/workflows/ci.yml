@@ -53,7 +53,7 @@ jobs:
           "http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=60s"
 
       - name: Convert rules to Lucene
-        run: uv run sigma convert -t lucene -p sysmon -p ecs_windows rules/
+        run: uv run sigma convert -t lucene -p sysmon -p ecs_windows -p pipelines/cloudtrail_ecs.yml rules/
 
       - name: Build Kibana rule bundle
         run: uv run pipelines/deploy.py --dry-run

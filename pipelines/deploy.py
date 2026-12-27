@@ -9,8 +9,8 @@ those are secrets on the protected 'production' environment, so this only ever r
 a human approves the deployment.
 
 How it works:
-  1. Converts the rules with the same backend and pipeline CI tests them with (Lucene
-     backend, ecs_windows pipeline), in the backend's Kibana rule-import format.
+  1. Converts the rules with the same backend and pipelines CI tests them with
+     (sigma_backend.py), in the backend's Kibana rule-import format.
   2. Normalizes a few fields: Kibana's severity vocabulary, a 10-minute window for a
      5-minute schedule so ingest lag can't open gaps, tags that mark the rule as
      pipeline-managed, and removal of read-only export fields.
@@ -20,10 +20,9 @@ How it works:
 """
 import argparse, json, os, sys
 import requests
-from sigma.backends.elasticsearch import LuceneBackend
 from sigma.collection import SigmaCollection
-from sigma.pipelines.elasticsearch import ecs_windows
-from sigma.pipelines.sysmon import sysmon_pipeline
+
+from sigma_backend import make_backend
 
 RULES_DIR = "rules"
 BUNDLE = os.path.join("build", "rules.ndjson")
@@ -33,8 +32,7 @@ READ_ONLY = ("id", "immutable", "output_index", "throttle")   # export-only fiel
 ENABLED_STATUSES = {"test", "stable"}   # experimental and deprecated rules deploy disabled
 
 def build_bundle() -> list[dict]:
-    backend = LuceneBackend(processing_pipeline=sysmon_pipeline() + ecs_windows(),
-                            index_names=["logs-*"], schedule_interval=INTERVAL_MIN)
+    backend = make_backend(index_names=["logs-*"], schedule_interval=INTERVAL_MIN)
     collection = SigmaCollection.load_ruleset([RULES_DIR])
     rules = backend.convert(collection, output_format="siem_rule_ndjson")
     status = {str(r.id): (r.status.name.lower() if r.status else "experimental") for r in collection.rules}

@@ -10,7 +10,7 @@ Fixtures are real lab events saved under `tests/fixtures/`. CI replays them on e
 ## 1. Attack fixture
 
 - Name: `attack_<rule_name>`, where `<rule_name>` is the rule's file name without `.yml`.
-- Query: narrower than the rule. Pin the exact attack events by host, user and a distinctive part of the command line, and use the time window the human gave you. A fixture query that is just the rule's query proves nothing.
+- Query: narrower than the rule. Pin the exact attack events by host, user and a distinctive part of the command line (for CloudTrail: `event.action` plus the resource name in `aws.cloudtrail.request_parameters`), and use the time window the human gave you. A fixture query that is just the rule's query proves nothing.
 - Every event in it must be one the rule should catch. Check the result's event count against what you saw in `search_events`.
 - Expect in the case file: `all`.
 
@@ -28,6 +28,7 @@ Fixtures are real lab events saved under `tests/fixtures/`. CI replays them on e
 - `max_events` no higher than needed: 2 to 10 attack events, up to 20 benign.
 - Never pass `overwrite: true` unless the human asked for the fixture to be replaced.
 - Fixtures hold lab data only (lab hostnames, the `lab.local` domain, `noob.two` and other lab accounts). If an event shows anything that is not lab data, stop and report it.
+- `export_fixture` redacts AWS events (IPs, location, account IDs, user names, key IDs) before writing them. Open the file and confirm that no real IP address or 12-digit account ID is left.
 
 ## 4. Check before handing back
 

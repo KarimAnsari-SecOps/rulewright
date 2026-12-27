@@ -2,11 +2,14 @@
 
 Usage:
   uv run pipelines/export_fixtures.py --query '<lucene>' --minutes 60 --out tests/fixtures/name.json
+AWS events are redacted (redact.py) before they are written, because this repo is public.
 Credentials come from ES_URL and ES_API_KEY environment variables; never from the repo.
 """
 import argparse, json, os, sys
 import requests
 import urllib3
+
+from redact import redact_events
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)  # lab self-signed cert
 
@@ -34,7 +37,7 @@ def main() -> int:
     r = requests.post(f"{url}/logs-*/_search", json=body,
                       headers={"Authorization": f"ApiKey {key}"}, verify=False, timeout=30)
     r.raise_for_status()
-    hits = [h["_source"] for h in r.json()["hits"]["hits"]]
+    hits = redact_events([h["_source"] for h in r.json()["hits"]["hits"]])
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
