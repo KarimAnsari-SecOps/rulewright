@@ -43,6 +43,17 @@ jobs:
             echo "$bad"
             exit 1
           fi
+
+      - name: Download ATT&CK data
+        # sigma check needs this list. Fetch it with retries so a busy server doesn't fail the build.
+        run: |
+          for i in 1 2 3 4 5; do
+            uv run python -c "from sigma.data import mitre_attack as m; print(len(m.mitre_attack_techniques), 'techniques loaded')" && exit 0
+            echo "ATT&CK download failed (attempt $i of 5)"
+            sleep 20
+          done
+          exit 1
+          
       - name: Validate Sigma rules
         # d3_fendtag: unused here, and it downloads from d3fend.mitre.org each run.
         run: uv run sigma check --fail-on-issues -x d3_fendtag rules/
