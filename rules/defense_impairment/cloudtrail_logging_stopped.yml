@@ -1,0 +1,42 @@
+title: CloudTrail Logging Stopped
+id: 7e1b4c92-3a6d-4f58-b0c7-9d2e5a814f36
+status: experimental
+description: |
+  Detects a StopLogging call against an AWS CloudTrail trail, which stops the trail
+  from delivering events and can hide what an attacker does next. Denied attempts
+  match too. Observed in the lab as a successful call by an IAM Identity Center
+  administrator session (AssumedRole). Deleting or reconfiguring a trail
+  (DeleteTrail, UpdateTrail, PutEventSelectors) is not covered by this rule.
+investigation_guide: |
+  1. Read the trail name in the request parameters, the calling identity
+     (userIdentity ARN), source IP, user agent, region and errorCode.
+  2. Benign: a planned change to a test or retired trail. Confirm it with the
+     identity's owner and a change record.
+  3. True positive signs: the owner did not make the call, an unfamiliar source IP,
+     the trail is a production or account-wide one, or there is no change record.
+     A denied call (errorCode set) still shows intent.
+  4. Check whether StartLogging followed for the same trail and how long the gap
+     was. A restart does not clear the alert.
+  5. Pivot on the access key ID and source IP: review DeleteTrail, UpdateTrail,
+     PutEventSelectors, IAM and data access calls before and after, in all regions.
+     Events during the gap may be missing from this trail.
+author: Karim Ansari
+date: 2026-12-27
+references:
+  - https://attack.mitre.org/techniques/T1685/002/
+tags:
+  - attack.defense-impairment
+  - attack.t1685.002
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection_stop:
+    eventSource: cloudtrail.amazonaws.com
+    eventName: StopLogging
+  condition: selection_stop
+falsepositives:
+  - An administrator pausing a trail during planned maintenance or a migration
+  - Infrastructure-as-code setting a trail's logging to disabled
+  - Authorized attack simulation in the sandbox account
+level: medium

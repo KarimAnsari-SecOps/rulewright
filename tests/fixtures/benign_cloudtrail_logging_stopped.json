@@ -1,0 +1,571 @@
+[
+  {
+    "agent": {
+      "name": "fa95312d177e",
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "ephemeral_id": "57bbd0d8-8aa3-4c29-b4ad-f5c9cbc813c1",
+      "type": "filebeat",
+      "version": "8.17.10"
+    },
+    "elastic_agent": {
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "source": {
+      "address": "198.51.100.1",
+      "ip": "198.51.100.1"
+    },
+    "tags": [
+      "actor_target_mapping",
+      "forwarded",
+      "aws-cloudtrail"
+    ],
+    "target": {
+      "entity": {
+        "id": [
+          "stratus-red-team-ct-stop-e1f0b579-trail"
+        ]
+      }
+    },
+    "cloud": {
+      "region": "us-east-1",
+      "account": {
+        "id": "111111111111"
+      }
+    },
+    "actor": {
+      "entity": {
+        "id": [
+          "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        ]
+      }
+    },
+    "input": {
+      "type": "aws-s3"
+    },
+    "@timestamp": "2026-12-27T15:39:03.000Z",
+    "ecs": {
+      "version": "8.11.0"
+    },
+    "related": {
+      "user": [
+        "AROAEXAMPLE000000001:lab-admin-1",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d"
+      ],
+      "entity": [
+        "ASIAEXAMPLE000000002",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:cloudtrail:us-east-1:111111111111:trail/stratus-red-team-ct-stop-e1f0b579-trail",
+        "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1",
+        "stratus-red-team-ct-stop-e1f0b579-trail"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "aws.cloudtrail"
+    },
+    "tls": {
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "client": {
+        "server_name": "cloudtrail.us-east-1.amazonaws.com"
+      },
+      "version": "1.3",
+      "version_protocol": "tls"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-27T15:44:09Z",
+      "provider": "cloudtrail.amazonaws.com",
+      "created": "2026-12-27T15:43:58.992Z",
+      "kind": "event",
+      "action": "DeleteTrail",
+      "id": "611754e6-f5ce-419f-a235-222222222222",
+      "type": [
+        "deletion"
+      ],
+      "category": [
+        "configuration"
+      ],
+      "dataset": "aws.cloudtrail",
+      "outcome": "success"
+    },
+    "aws": {
+      "cloudtrail": {
+        "event_version": "1.11",
+        "flattened": {
+          "request_parameters": {
+            "name": "stratus-red-team-ct-stop-e1f0b579-trail"
+          }
+        },
+        "event_type": "AwsApiCall",
+        "read_only": false,
+        "user_identity": {
+          "access_key_id": "ASIAEXAMPLE000000002",
+          "session_context": {
+            "session_issuer": {
+              "account_id": "111111111111",
+              "type": "Role",
+              "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+              "principal_id": "AROAEXAMPLE000000001"
+            },
+            "mfa_authenticated": "false",
+            "creation_date": "2026-12-27T15:39:03.000Z"
+          },
+          "type": "AssumedRole",
+          "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        },
+        "resources": [
+          {
+            "type": "AWS::CloudTrail::Trail",
+            "arn": "arn:aws:cloudtrail:us-east-1:111111111111:trail/stratus-red-team-ct-stop-e1f0b579-trail",
+            "account_id": "111111111111"
+          }
+        ],
+        "recipient_account_id": "111111111111",
+        "event_category": "Management",
+        "request_parameters": "{name=stratus-red-team-ct-stop-e1f0b579-trail}",
+        "request_id": "f3dfa413-9301-45e8-81c7-c325566ffacf",
+        "management_event": true
+      }
+    },
+    "user": {
+      "name": "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+      "id": "AROAEXAMPLE000000001:lab-admin-1"
+    },
+    "user_agent": {
+      "original": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; windows; amd64) HashiCorp-terraform-exec/0.26.0",
+      "name": "aws-sdk-go",
+      "device": {
+        "name": "Other"
+      },
+      "version": "1.44.261"
+    }
+  },
+  {
+    "agent": {
+      "name": "fa95312d177e",
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "type": "filebeat",
+      "ephemeral_id": "57bbd0d8-8aa3-4c29-b4ad-f5c9cbc813c1",
+      "version": "8.17.10"
+    },
+    "elastic_agent": {
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "source": {
+      "address": "198.51.100.1",
+      "ip": "198.51.100.1"
+    },
+    "tags": [
+      "actor_target_mapping",
+      "forwarded",
+      "aws-cloudtrail"
+    ],
+    "cloud": {
+      "region": "us-east-1",
+      "account": {
+        "id": "111111111111"
+      }
+    },
+    "actor": {
+      "entity": {
+        "id": [
+          "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        ]
+      }
+    },
+    "input": {
+      "type": "aws-s3"
+    },
+    "@timestamp": "2026-12-27T15:38:58.000Z",
+    "ecs": {
+      "version": "8.11.0"
+    },
+    "related": {
+      "user": [
+        "AROAEXAMPLE000000001:lab-admin-1",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d"
+      ],
+      "entity": [
+        "ASIAEXAMPLE000000003",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:cloudtrail:us-east-1:111111111111:trail/stratus-red-team-ct-stop-e1f0b579-trail",
+        "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1",
+        "stratus-red-team-ct-stop-e1f0b579-trail"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "aws.cloudtrail"
+    },
+    "tls": {
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "client": {
+        "server_name": "cloudtrail.us-east-1.amazonaws.com"
+      },
+      "version": "1.3",
+      "version_protocol": "tls"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-27T15:42:08Z",
+      "provider": "cloudtrail.amazonaws.com",
+      "created": "2026-12-27T15:41:58.948Z",
+      "kind": "event",
+      "action": "StartLogging",
+      "id": "7952cbe7-5d31-4593-80ec-e773d1f01195",
+      "type": [
+        "info"
+      ],
+      "dataset": "aws.cloudtrail",
+      "outcome": "success"
+    },
+    "aws": {
+      "cloudtrail": {
+        "event_version": "1.11",
+        "flattened": {
+          "request_parameters": {
+            "name": "stratus-red-team-ct-stop-e1f0b579-trail"
+          }
+        },
+        "event_type": "AwsApiCall",
+        "read_only": false,
+        "user_identity": {
+          "access_key_id": "ASIAEXAMPLE000000003",
+          "session_context": {
+            "session_issuer": {
+              "account_id": "111111111111",
+              "type": "Role",
+              "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+              "principal_id": "AROAEXAMPLE000000001"
+            },
+            "mfa_authenticated": "false",
+            "creation_date": "2026-12-27T15:38:57.000Z"
+          },
+          "type": "AssumedRole",
+          "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        },
+        "resources": [
+          {
+            "type": "AWS::CloudTrail::Trail",
+            "arn": "arn:aws:cloudtrail:us-east-1:111111111111:trail/stratus-red-team-ct-stop-e1f0b579-trail",
+            "account_id": "111111111111"
+          }
+        ],
+        "recipient_account_id": "111111111111",
+        "event_category": "Management",
+        "request_parameters": "{name=stratus-red-team-ct-stop-e1f0b579-trail}",
+        "request_id": "178901cf-68e4-4a85-93c4-655f2a8f610d",
+        "management_event": true
+      }
+    },
+    "user": {
+      "name": "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+      "id": "AROAEXAMPLE000000001:lab-admin-1"
+    },
+    "user_agent": {
+      "original": "stratus-red-team_daf0290a-f70e-4bd0-a4a6-8ca825dcafe4",
+      "name": "Other",
+      "device": {
+        "name": "Other"
+      }
+    }
+  },
+  {
+    "agent": {
+      "name": "fa95312d177e",
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "ephemeral_id": "57bbd0d8-8aa3-4c29-b4ad-f5c9cbc813c1",
+      "type": "filebeat",
+      "version": "8.17.10"
+    },
+    "elastic_agent": {
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "source": {
+      "address": "198.51.100.1",
+      "ip": "198.51.100.1"
+    },
+    "tags": [
+      "actor_target_mapping",
+      "forwarded",
+      "aws-cloudtrail"
+    ],
+    "cloud": {
+      "region": "us-east-1",
+      "account": {
+        "id": "111111111111"
+      }
+    },
+    "actor": {
+      "entity": {
+        "id": [
+          "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        ]
+      }
+    },
+    "input": {
+      "type": "aws-s3"
+    },
+    "@timestamp": "2026-12-27T15:36:39.000Z",
+    "ecs": {
+      "version": "8.11.0"
+    },
+    "related": {
+      "user": [
+        "AROAEXAMPLE000000001:lab-admin-1",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d"
+      ],
+      "entity": [
+        "ASIAEXAMPLE000000004",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:cloudtrail:us-east-1:111111111111:trail/stratus-red-team-ct-stop-e1f0b579-trail",
+        "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1",
+        "stratus-red-team-ct-stop-e1f0b579-trail"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "aws.cloudtrail"
+    },
+    "tls": {
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "client": {
+        "server_name": "cloudtrail.us-east-1.amazonaws.com"
+      },
+      "version": "1.3",
+      "version_protocol": "tls"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-27T15:41:51Z",
+      "provider": "cloudtrail.amazonaws.com",
+      "created": "2026-12-27T15:41:41.007Z",
+      "kind": "event",
+      "action": "StartLogging",
+      "id": "1d5edf8c-94be-43df-93a3-1fea4622d5ec",
+      "type": [
+        "info"
+      ],
+      "dataset": "aws.cloudtrail",
+      "outcome": "success"
+    },
+    "aws": {
+      "cloudtrail": {
+        "event_version": "1.11",
+        "flattened": {
+          "request_parameters": {
+            "name": "stratus-red-team-ct-stop-e1f0b579-trail"
+          }
+        },
+        "event_type": "AwsApiCall",
+        "read_only": false,
+        "user_identity": {
+          "access_key_id": "ASIAEXAMPLE000000004",
+          "session_context": {
+            "session_issuer": {
+              "account_id": "111111111111",
+              "type": "Role",
+              "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+              "principal_id": "AROAEXAMPLE000000001"
+            },
+            "mfa_authenticated": "false",
+            "creation_date": "2026-12-27T15:36:37.000Z"
+          },
+          "type": "AssumedRole",
+          "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        },
+        "resources": [
+          {
+            "type": "AWS::CloudTrail::Trail",
+            "arn": "arn:aws:cloudtrail:us-east-1:111111111111:trail/stratus-red-team-ct-stop-e1f0b579-trail",
+            "account_id": "111111111111"
+          }
+        ],
+        "recipient_account_id": "111111111111",
+        "event_category": "Management",
+        "request_parameters": "{name=stratus-red-team-ct-stop-e1f0b579-trail}",
+        "request_id": "7dc67fb6-e675-46fb-815b-8ae8e1fc252c",
+        "management_event": true
+      }
+    },
+    "user": {
+      "name": "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+      "id": "AROAEXAMPLE000000001:lab-admin-1"
+    },
+    "user_agent": {
+      "original": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; windows; amd64) stratus-red-team_e1f0b579-e07d-4d41-8324-648dc4a9664f HashiCorp-terraform-exec/0.26.0",
+      "name": "aws-sdk-go",
+      "device": {
+        "name": "Other"
+      },
+      "version": "1.44.261"
+    }
+  },
+  {
+    "agent": {
+      "name": "fa95312d177e",
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "type": "filebeat",
+      "ephemeral_id": "57bbd0d8-8aa3-4c29-b4ad-f5c9cbc813c1",
+      "version": "8.17.10"
+    },
+    "elastic_agent": {
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "source": {
+      "address": "198.51.100.1",
+      "ip": "198.51.100.1"
+    },
+    "tags": [
+      "actor_target_mapping",
+      "forwarded",
+      "aws-cloudtrail"
+    ],
+    "cloud": {
+      "region": "us-east-1",
+      "account": {
+        "id": "111111111111"
+      }
+    },
+    "actor": {
+      "entity": {
+        "id": [
+          "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        ]
+      }
+    },
+    "input": {
+      "type": "aws-s3"
+    },
+    "@timestamp": "2026-12-27T15:36:39.000Z",
+    "ecs": {
+      "version": "8.11.0"
+    },
+    "related": {
+      "user": [
+        "AROAEXAMPLE000000001:lab-admin-1",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d"
+      ],
+      "entity": [
+        "ASIAEXAMPLE000000004",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:cloudtrail:us-east-1:111111111111:trail/stratus-red-team-ct-stop-e1f0b579-trail",
+        "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1",
+        "stratus-red-team-ct-stop-e1f0b579-bucket",
+        "stratus-red-team-ct-stop-e1f0b579-trail"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "aws.cloudtrail"
+    },
+    "tls": {
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "client": {
+        "server_name": "cloudtrail.us-east-1.amazonaws.com"
+      },
+      "version": "1.3",
+      "version_protocol": "tls"
+    },
+    "aws": {
+      "cloudtrail": {
+        "event_version": "1.11",
+        "flattened": {
+          "request_parameters": {
+            "s3BucketName": "stratus-red-team-ct-stop-e1f0b579-bucket",
+            "tagsList": [
+              {
+                "value": "true",
+                "key": "StratusRedTeam"
+              }
+            ],
+            "name": "stratus-red-team-ct-stop-e1f0b579-trail",
+            "includeGlobalServiceEvents": true
+          },
+          "response_elements": {
+            "logFileValidationEnabled": false,
+            "isMultiRegionTrail": false,
+            "s3BucketName": "stratus-red-team-ct-stop-e1f0b579-bucket",
+            "name": "stratus-red-team-ct-stop-e1f0b579-trail",
+            "recursiveLogging": true,
+            "trailARN": "arn:aws:cloudtrail:us-east-1:111111111111:trail/stratus-red-team-ct-stop-e1f0b579-trail",
+            "isOrganizationTrail": false,
+            "includeGlobalServiceEvents": true
+          }
+        },
+        "event_type": "AwsApiCall",
+        "read_only": false,
+        "user_identity": {
+          "access_key_id": "ASIAEXAMPLE000000004",
+          "session_context": {
+            "session_issuer": {
+              "account_id": "111111111111",
+              "type": "Role",
+              "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+              "principal_id": "AROAEXAMPLE000000001"
+            },
+            "mfa_authenticated": "false",
+            "creation_date": "2026-12-27T15:36:37.000Z"
+          },
+          "type": "AssumedRole",
+          "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        },
+        "resources": [
+          {
+            "type": "AWS::CloudTrail::Trail",
+            "arn": "arn:aws:cloudtrail:us-east-1:111111111111:trail/stratus-red-team-ct-stop-e1f0b579-trail",
+            "account_id": "111111111111"
+          }
+        ],
+        "recipient_account_id": "111111111111",
+        "event_category": "Management",
+        "request_parameters": "{s3BucketName=stratus-red-team-ct-stop-e1f0b579-bucket, tagsList=[{value=true, key=StratusRedTeam}], name=stratus-red-team-ct-stop-e1f0b579-trail, includeGlobalServiceEvents=true}",
+        "request_id": "84ad53fc-38cd-447b-9f94-f935ff553084",
+        "response_elements": "{logFileValidationEnabled=false, isMultiRegionTrail=false, s3BucketName=stratus-red-team-ct-stop-e1f0b579-bucket, name=stratus-red-team-ct-stop-e1f0b579-trail, recursiveLogging=true, trailARN=arn:aws:cloudtrail:us-east-1:111111111111:trail/stratus-red-team-ct-stop-e1f0b579-trail, isOrganizationTrail=false, includeGlobalServiceEvents=true}",
+        "management_event": true
+      }
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-27T15:41:51Z",
+      "provider": "cloudtrail.amazonaws.com",
+      "created": "2026-12-27T15:41:41.008Z",
+      "kind": "event",
+      "action": "CreateTrail",
+      "id": "376db340-b1af-4b02-b46b-9c8f95d152ae",
+      "type": [
+        "info"
+      ],
+      "dataset": "aws.cloudtrail",
+      "outcome": "success"
+    },
+    "user": {
+      "name": "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+      "id": "AROAEXAMPLE000000001:lab-admin-1"
+    },
+    "user_agent": {
+      "original": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; windows; amd64) stratus-red-team_e1f0b579-e07d-4d41-8324-648dc4a9664f HashiCorp-terraform-exec/0.26.0",
+      "name": "aws-sdk-go",
+      "device": {
+        "name": "Other"
+      },
+      "version": "1.44.261"
+    }
+  }
+]
