@@ -1,6 +1,6 @@
 title: CloudTrail Logging Stopped
 id: 7e1b4c92-3a6d-4f58-b0c7-9d2e5a814f36
-status: experimental
+status: test
 description: |
   Detects a StopLogging call against an AWS CloudTrail trail, which stops the trail
   from delivering events and can hide what an attacker does next. Denied attempts
