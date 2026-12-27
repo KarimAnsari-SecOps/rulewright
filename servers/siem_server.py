@@ -23,6 +23,7 @@ import json
 import logging
 import os
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -31,13 +32,14 @@ import httpx
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
-from sigma.backends.elasticsearch import LuceneBackend
 from sigma.collection import SigmaCollection
 from sigma.exceptions import SigmaError
-from sigma.pipelines.elasticsearch import ecs_windows
-from sigma.pipelines.sysmon import sysmon_pipeline
 from sigma.validation import SigmaValidator
 from sigma.validators.core import validators as core_validators
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipelines"))
+from redact import redact_events          # noqa: E402
+from sigma_backend import make_backend    # noqa: E402
 
 logging.getLogger("httpx").setLevel(logging.WARNING)   # stderr stays quiet; stdout is the MCP channel
 
@@ -51,7 +53,7 @@ MAX_MINUTES = 60 * 24 * 30          # 30 days
 MAX_SIZE = 100                      # events per search_events / preview sample
 MAX_EXPORT = 200                    # events per fixture
 MAX_FIELDS = 200                    # rows per get_fields answer
-DATASETS = ("windows.sysmon_operational", "system.security")
+DATASETS = ("windows.sysmon_operational", "system.security", "aws.cloudtrail")
 FIXTURE_NAME = re.compile(r"^(attack|benign)_[a-z0-9_]{3,60}$")
 # Validators that need the network (ATT&CK / D3FEND downloads) stay in CI; this is the quick local check.
 SKIP_VALIDATORS = {"attacktag", "d3_fendtag"}
@@ -64,6 +66,9 @@ DEFAULT_FIELDS = [
     "winlog.event_data.LogonType", "winlog.event_data.TargetUserName",
     "winlog.event_data.IpAddress", "winlog.event_data.WorkstationName",
     "winlog.event_data.ShareName", "winlog.event_data.RelativeTargetName",
+    "event.provider", "event.outcome", "cloud.region", "user.target.name", "user_agent.original",
+    "aws.cloudtrail.user_identity.type", "aws.cloudtrail.user_identity.arn",
+    "aws.cloudtrail.request_parameters", "aws.cloudtrail.error_code",
 ]
 
 server = MCPServer(
@@ -134,11 +139,6 @@ def _project(source: dict[str, Any], fields: list[str]) -> dict[str, Any]:
     return {f: flat[f] for f in fields if f in flat}
 
 
-def _backend() -> LuceneBackend:
-    # A fresh backend per conversion: the pipeline mutates the rules it processes (same as replay.py).
-    return LuceneBackend(processing_pipeline=sysmon_pipeline() + ecs_windows())
-
-
 def _load_rule_text(sigma_yaml: str | None, rule_path: str | None) -> str:
     """A rule comes either inline or as a path under rules/ - exactly one of the two."""
     if bool(sigma_yaml) == bool(rule_path):
@@ -177,7 +177,7 @@ def _validate(collection: SigmaCollection) -> list[dict[str, str]]:
 
 def _convert(collection: SigmaCollection) -> str:
     try:
-        queries = _backend().convert(collection)
+        queries = make_backend().convert(collection)
     except SigmaError as e:
         raise ToolError(f"Sigma conversion error: {e}") from e
     if len(queries) != 1:
@@ -211,7 +211,8 @@ def search_events(query: str, minutes: int = 60, size: int = 20,
              'data_stream.dataset:"windows.sysmon_operational" AND event.code:1 AND process.name:net.exe'
       minutes: look back this many minutes (1..43200).
       size: events to return (1..100). `total` tells you how many matched in all.
-      dataset: optional, one of "windows.sysmon_operational" or "system.security" to narrow the index.
+      dataset: optional, one of "windows.sysmon_operational", "system.security" or
+               "aws.cloudtrail" to narrow the index.
       fields: optional list of dotted field names to return instead of the default projection
               (use get_fields to discover names).
     """
@@ -250,7 +251,8 @@ def get_fields(data_stream: str, prefix: str = "") -> dict[str, Any]:
     process.executable has a `.caseless` sub-field).
 
     Args:
-      data_stream: e.g. "logs-windows.sysmon_operational-default" or "logs-system.security-default".
+      data_stream: e.g. "logs-windows.sysmon_operational-default", "logs-system.security-default" or
+                   "logs-aws.cloudtrail-default".
       prefix: only fields starting with this, e.g. "process." or "winlog.event_data.". Answers are
               capped at 200 fields; narrow the prefix if `truncated` is true.
     """
@@ -284,7 +286,7 @@ def get_fields(data_stream: str, prefix: str = "") -> dict[str, Any]:
 @server.tool(annotations=READ_ONLY)
 def convert_rule(sigma_yaml: str | None = None, rule_path: str | None = None) -> dict[str, Any]:
     """Parse a Sigma rule, run the local validators, and convert it with the exact pipeline CI and the
-    deploy use (sysmon + ecs_windows, Lucene backend). Returns the query and any validation issues.
+    deploy use (pipelines/sigma_backend.py). Returns the query and any validation issues.
     Nothing is sent to the SIEM.
 
     Give the rule one of two ways:
@@ -352,6 +354,7 @@ def export_fixture(query: str, name: str, minutes: int = 20160, max_events: int 
                    overwrite: bool = False) -> dict[str, Any]:
     """Export events matching a Lucene query to tests/fixtures/<name>.json, in the exact format the
     CI replay loads (a JSON list of _source documents). Names must start with attack_ or benign_.
+    AWS events are redacted first (IPs, account IDs, names, key IDs) because the repo is public.
     Refuses to overwrite an existing fixture unless overwrite is true, and writes nothing when the
     query matches no events.
 
@@ -380,7 +383,7 @@ def export_fixture(query: str, name: str, minutes: int = 20160, max_events: int 
             {"range": {"@timestamp": {"gte": f"now-{minutes}m"}}},
         ]}},
     }
-    hits = [h["_source"] for h in _search(body)["hits"]["hits"]]
+    hits = redact_events([h["_source"] for h in _search(body)["hits"]["hits"]])
     if not hits:
         raise ToolError("The query matched no events in the window; nothing was written.")
     FIXTURES_DIR.mkdir(parents=True, exist_ok=True)

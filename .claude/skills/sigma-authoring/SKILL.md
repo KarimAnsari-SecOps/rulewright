@@ -9,14 +9,17 @@ These rules come from mistakes already made in this repo. Follow them exactly; w
 
 ## 1. Start from events, never from memory
 
-- Before writing a field name, confirm it exists: `get_fields` on the data stream the rule will read (`logs-windows.sysmon_operational-default` for Sysmon, `logs-system.security-default` for the Security log).
+- Before writing a field name, confirm it exists: `get_fields` on the data stream the rule will read (`logs-windows.sysmon_operational-default` for Sysmon, `logs-system.security-default` for the Security log, `logs-aws.cloudtrail-default` for CloudTrail).
 - Before writing a value, look at real events with `search_events`. Copy command-line shapes from what the lab actually logs, not from blog posts.
 - Write Sigma field names (`Image`, `CommandLine`, `ParentImage`, `OriginalFileName`, `TargetUserName`, `LogonType`). The `sysmon` + `ecs_windows` pipelines map them to ECS. Never write ECS names like `process.command_line` in a rule.
+- For CloudTrail, write CloudTrail's own names (`eventSource`, `eventName`, `errorCode`, `userIdentity.type`, `requestParameters.userName`). `pipelines/cloudtrail_ecs.yml` maps them, and conversion fails on a field it does not know.
 
 ## 2. Logsource
 
 - Sysmon telemetry: `category: process_creation` (or `network_connection`, `file_event`, etc.) with `product: windows`. The `sysmon` pipeline turns the category into the Sysmon channel and event ID; without it the query has no event constraint at all.
 - Security log: `product: windows`, `service: security`, and select the event ID explicitly (`EventID: 4624`).
+- CloudTrail: `product: aws`, `service: cloudtrail`. Always select `eventSource` and `eventName` together, because different AWS services reuse the same event names. CloudTrail values are case-sensitive. On `requestParameters.*`, `responseElements.*` and `additionalEventData.*`, use only exact values or `|startswith`: Elasticsearch cannot run `contains`, `endswith` or `re` on those fields.
+- In CloudTrail rules, never match on `userAgent` or on resource names the test tool chose (anything containing `stratus`). A real attacker picks different ones. `mfaAuthenticated` is `false` for every IAM Identity Center session, so it is not evidence of a missing MFA.
 - Run `convert_rule` and check the query starts with the channel and event code you meant. If it does not, the logsource is wrong.
 
 ## 3. Matching values

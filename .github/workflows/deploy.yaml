@@ -6,6 +6,8 @@ on:
     paths:
       - "rules/**"
       - "pipelines/deploy.py"
+      - "pipelines/sigma_backend.py"
+      - "pipelines/cloudtrail_ecs.yml"
       - ".github/workflows/deploy.yaml"
   workflow_dispatch:
 

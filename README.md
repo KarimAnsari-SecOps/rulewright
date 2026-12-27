@@ -77,7 +77,7 @@ uv sync --locked
 
 # validate and convert every rule (the excluded validator is explained in ci.yml)
 uv run sigma check --fail-on-issues -x d3_fendtag rules/
-uv run sigma convert -t lucene -p sysmon -p ecs_windows rules/
+uv run sigma convert -t lucene -p sysmon -p ecs_windows -p pipelines/cloudtrail_ecs.yml rules/
 
 # export fixtures from the SIEM; credentials only ever come from the environment
 $env:ES_URL = "https://<siem-tailscale-ip>:9200"

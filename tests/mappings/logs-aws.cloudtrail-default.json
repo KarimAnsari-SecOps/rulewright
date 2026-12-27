@@ -1,0 +1,869 @@
+{
+  "data_stream": "logs-aws.cloudtrail-default",
+  "exported_from": ".ds-logs-aws.cloudtrail-default-2026.12.26-000001",
+  "mappings": {
+    "_meta": {
+      "managed": true,
+      "managed_by": "fleet",
+      "package": {
+        "name": "aws"
+      }
+    },
+    "date_detection": false,
+    "dynamic_templates": [
+      {
+        "ecs_timestamp": {
+          "mapping": {
+            "ignore_malformed": false,
+            "type": "date"
+          },
+          "match": "@timestamp"
+        }
+      },
+      {
+        "ecs_message_match_only_text": {
+          "mapping": {
+            "type": "match_only_text"
+          },
+          "path_match": [
+            "message",
+            "*.message"
+          ],
+          "unmatch_mapping_type": "object"
+        }
+      },
+      {
+        "ecs_non_indexed_keyword": {
+          "mapping": {
+            "doc_values": false,
+            "index": false,
+            "type": "keyword"
+          },
+          "path_match": "*event.original"
+        }
+      },
+      {
+        "ecs_non_indexed_long": {
+          "mapping": {
+            "doc_values": false,
+            "index": false,
+            "type": "long"
+          },
+          "path_match": "*.x509.public_key_exponent"
+        }
+      },
+      {
+        "ecs_ip": {
+          "mapping": {
+            "type": "ip"
+          },
+          "match_mapping_type": "string",
+          "path_match": [
+            "ip",
+            "*.ip",
+            "*_ip"
+          ]
+        }
+      },
+      {
+        "ecs_wildcard": {
+          "mapping": {
+            "type": "wildcard"
+          },
+          "path_match": [
+            "*.io.text",
+            "*.message_id",
+            "*registry.data.strings",
+            "*url.path"
+          ],
+          "unmatch_mapping_type": "object"
+        }
+      },
+      {
+        "ecs_path_match_wildcard_and_match_only_text": {
+          "mapping": {
+            "fields": {
+              "text": {
+                "type": "match_only_text"
+              }
+            },
+            "type": "wildcard"
+          },
+          "path_match": [
+            "*.body.content",
+            "*url.full",
+            "*url.original"
+          ],
+          "unmatch_mapping_type": "object"
+        }
+      },
+      {
+        "ecs_match_wildcard_and_match_only_text": {
+          "mapping": {
+            "fields": {
+              "text": {
+                "type": "match_only_text"
+              }
+            },
+            "type": "wildcard"
+          },
+          "match": [
+            "*command_line",
+            "*stack_trace"
+          ],
+          "unmatch_mapping_type": "object"
+        }
+      },
+      {
+        "ecs_path_match_keyword_and_match_only_text": {
+          "mapping": {
+            "fields": {
+              "text": {
+                "type": "match_only_text"
+              }
+            },
+            "type": "keyword"
+          },
+          "path_match": [
+            "*.title",
+            "*.executable",
+            "*.name",
+            "*.working_directory",
+            "*.full_name",
+            "*file.path",
+            "*file.target_path",
+            "*os.full",
+            "*email.subject",
+            "*vulnerability.description",
+            "*user_agent.original"
+          ],
+          "unmatch_mapping_type": "object"
+        }
+      },
+      {
+        "ecs_date": {
+          "mapping": {
+            "type": "date"
+          },
+          "path_match": [
+            "*.timestamp",
+            "*_timestamp",
+            "*.not_after",
+            "*.not_before",
+            "*.accessed",
+            "created",
+            "*.created",
+            "*.installed",
+            "*.creation_date",
+            "*.ctime",
+            "*.mtime",
+            "ingested",
+            "*.ingested",
+            "*.start",
+            "*.end",
+            "*.indicator.first_seen",
+            "*.indicator.last_seen",
+            "*.indicator.modified_at",
+            "*threat.enrichments.matched.occurred"
+          ],
+          "unmatch_mapping_type": "object"
+        }
+      },
+      {
+        "ecs_path_match_float": {
+          "mapping": {
+            "type": "float"
+          },
+          "path_match": [
+            "*.score.*",
+            "*_score*"
+          ],
+          "path_unmatch": "*.version",
+          "unmatch_mapping_type": "object"
+        }
+      },
+      {
+        "ecs_usage_double_scaled_float": {
+          "mapping": {
+            "scaling_factor": 1000,
+            "type": "scaled_float"
+          },
+          "match_mapping_type": [
+            "double",
+            "long",
+            "string"
+          ],
+          "path_match": "*.usage"
+        }
+      },
+      {
+        "ecs_geo_point": {
+          "mapping": {
+            "type": "geo_point"
+          },
+          "path_match": "*.geo.location"
+        }
+      },
+      {
+        "ecs_flattened": {
+          "mapping": {
+            "type": "flattened"
+          },
+          "match_mapping_type": "object",
+          "path_match": [
+            "*structured_data",
+            "*exports",
+            "*imports"
+          ]
+        }
+      },
+      {
+        "all_strings_to_keywords": {
+          "mapping": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "match_mapping_type": "string"
+        }
+      },
+      {
+        "strings_as_keyword": {
+          "mapping": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "match_mapping_type": "string"
+        }
+      }
+    ],
+    "properties": {
+      "@timestamp": {
+        "ignore_malformed": false,
+        "type": "date"
+      },
+      "actor": {
+        "properties": {
+          "entity": {
+            "properties": {
+              "id": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              }
+            }
+          }
+        }
+      },
+      "agent": {
+        "properties": {
+          "ephemeral_id": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "id": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "name": {
+            "fields": {
+              "text": {
+                "type": "match_only_text"
+              }
+            },
+            "type": "keyword"
+          },
+          "type": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "version": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          }
+        }
+      },
+      "aws": {
+        "properties": {
+          "cloudtrail": {
+            "properties": {
+              "additional_eventdata": {
+                "fields": {
+                  "text": {
+                    "type": "text"
+                  }
+                },
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "api_version": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "console_login": {
+                "properties": {
+                  "additional_eventdata": {
+                    "properties": {
+                      "login_to": {
+                        "ignore_above": 1024,
+                        "type": "keyword"
+                      },
+                      "mfa_used": {
+                        "type": "boolean"
+                      },
+                      "mobile_version": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "error_code": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "error_message": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "event_category": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "event_type": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "event_version": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "flattened": {
+                "properties": {
+                  "additional_eventdata": {
+                    "type": "flattened"
+                  },
+                  "digest": {
+                    "type": "flattened"
+                  },
+                  "insight_details": {
+                    "type": "flattened"
+                  },
+                  "request_parameters": {
+                    "type": "flattened"
+                  },
+                  "response_elements": {
+                    "type": "flattened"
+                  },
+                  "service_event_details": {
+                    "type": "flattened"
+                  }
+                }
+              },
+              "management_event": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "read_only": {
+                "type": "boolean"
+              },
+              "recipient_account_id": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "request_id": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "request_parameters": {
+                "fields": {
+                  "text": {
+                    "type": "text"
+                  }
+                },
+                "ignore_above": 8191,
+                "type": "keyword"
+              },
+              "resources": {
+                "properties": {
+                  "account_id": {
+                    "ignore_above": 1024,
+                    "type": "keyword"
+                  },
+                  "arn": {
+                    "ignore_above": 1024,
+                    "type": "keyword"
+                  },
+                  "type": {
+                    "ignore_above": 1024,
+                    "type": "keyword"
+                  }
+                }
+              },
+              "response_elements": {
+                "fields": {
+                  "text": {
+                    "type": "text"
+                  }
+                },
+                "ignore_above": 8191,
+                "type": "keyword"
+              },
+              "service_event_details": {
+                "fields": {
+                  "text": {
+                    "type": "text"
+                  }
+                },
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "shared_event_id": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "user_identity": {
+                "properties": {
+                  "access_key_id": {
+                    "ignore_above": 1024,
+                    "type": "keyword"
+                  },
+                  "arn": {
+                    "ignore_above": 1024,
+                    "type": "keyword"
+                  },
+                  "invoked_by": {
+                    "ignore_above": 1024,
+                    "type": "keyword"
+                  },
+                  "session_context": {
+                    "properties": {
+                      "creation_date": {
+                        "type": "date"
+                      },
+                      "mfa_authenticated": {
+                        "ignore_above": 1024,
+                        "type": "keyword"
+                      },
+                      "session_issuer": {
+                        "properties": {
+                          "account_id": {
+                            "ignore_above": 1024,
+                            "type": "keyword"
+                          },
+                          "arn": {
+                            "ignore_above": 1024,
+                            "type": "keyword"
+                          },
+                          "principal_id": {
+                            "ignore_above": 1024,
+                            "type": "keyword"
+                          },
+                          "type": {
+                            "ignore_above": 1024,
+                            "type": "keyword"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "type": {
+                    "ignore_above": 1024,
+                    "type": "keyword"
+                  }
+                }
+              },
+              "vpc_endpoint_id": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              }
+            }
+          },
+          "s3": {
+            "properties": {
+              "bucket": {
+                "properties": {
+                  "arn": {
+                    "ignore_above": 1024,
+                    "type": "keyword"
+                  },
+                  "name": {
+                    "ignore_above": 1024,
+                    "type": "keyword"
+                  }
+                }
+              },
+              "metadata": {
+                "type": "flattened"
+              },
+              "object": {
+                "properties": {
+                  "key": {
+                    "ignore_above": 1024,
+                    "type": "keyword"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "cloud": {
+        "properties": {
+          "account": {
+            "properties": {
+              "id": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              }
+            }
+          },
+          "image": {
+            "properties": {
+              "id": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              }
+            }
+          },
+          "region": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          }
+        }
+      },
+      "data_stream": {
+        "properties": {
+          "dataset": {
+            "type": "constant_keyword",
+            "value": "aws.cloudtrail"
+          },
+          "namespace": {
+            "type": "constant_keyword",
+            "value": "default"
+          },
+          "type": {
+            "type": "constant_keyword",
+            "value": "logs"
+          }
+        }
+      },
+      "ecs": {
+        "properties": {
+          "version": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          }
+        }
+      },
+      "elastic_agent": {
+        "properties": {
+          "id": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "snapshot": {
+            "type": "boolean"
+          },
+          "version": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          }
+        }
+      },
+      "event": {
+        "properties": {
+          "action": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "agent_id_status": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "category": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "created": {
+            "type": "date"
+          },
+          "dataset": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "id": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "ingested": {
+            "format": "strict_date_time_no_millis||strict_date_optional_time||epoch_millis",
+            "ignore_malformed": false,
+            "type": "date"
+          },
+          "kind": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "module": {
+            "type": "constant_keyword",
+            "value": "aws"
+          },
+          "outcome": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "provider": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "type": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          }
+        }
+      },
+      "host": {
+        "properties": {
+          "containerized": {
+            "type": "boolean"
+          },
+          "os": {
+            "properties": {
+              "build": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "codename": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              }
+            }
+          }
+        }
+      },
+      "input": {
+        "properties": {
+          "type": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          }
+        }
+      },
+      "log": {
+        "properties": {
+          "file": {
+            "properties": {
+              "path": {
+                "fields": {
+                  "text": {
+                    "type": "match_only_text"
+                  }
+                },
+                "type": "keyword"
+              }
+            }
+          },
+          "offset": {
+            "type": "long"
+          }
+        }
+      },
+      "related": {
+        "properties": {
+          "entity": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "user": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          }
+        }
+      },
+      "source": {
+        "properties": {
+          "address": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "as": {
+            "properties": {
+              "number": {
+                "type": "long"
+              },
+              "organization": {
+                "properties": {
+                  "name": {
+                    "fields": {
+                      "text": {
+                        "type": "match_only_text"
+                      }
+                    },
+                    "type": "keyword"
+                  }
+                }
+              }
+            }
+          },
+          "geo": {
+            "properties": {
+              "city_name": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "continent_name": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "country_iso_code": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "country_name": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "location": {
+                "type": "geo_point"
+              },
+              "region_iso_code": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "region_name": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              }
+            }
+          },
+          "ip": {
+            "type": "ip"
+          }
+        }
+      },
+      "tags": {
+        "ignore_above": 1024,
+        "type": "keyword"
+      },
+      "target": {
+        "properties": {
+          "entity": {
+            "properties": {
+              "id": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              }
+            }
+          }
+        }
+      },
+      "tls": {
+        "properties": {
+          "cipher": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "client": {
+            "properties": {
+              "server_name": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              }
+            }
+          },
+          "version": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "version_protocol": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          }
+        }
+      },
+      "user": {
+        "properties": {
+          "email": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "id": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          },
+          "name": {
+            "fields": {
+              "text": {
+                "type": "match_only_text"
+              }
+            },
+            "type": "keyword"
+          },
+          "target": {
+            "properties": {
+              "id": {
+                "ignore_above": 1024,
+                "type": "keyword"
+              },
+              "name": {
+                "fields": {
+                  "text": {
+                    "type": "match_only_text"
+                  }
+                },
+                "type": "keyword"
+              }
+            }
+          }
+        }
+      },
+      "user_agent": {
+        "properties": {
+          "device": {
+            "properties": {
+              "name": {
+                "fields": {
+                  "text": {
+                    "type": "match_only_text"
+                  }
+                },
+                "type": "keyword"
+              }
+            }
+          },
+          "name": {
+            "fields": {
+              "text": {
+                "type": "match_only_text"
+              }
+            },
+            "type": "keyword"
+          },
+          "original": {
+            "fields": {
+              "text": {
+                "type": "match_only_text"
+              }
+            },
+            "type": "keyword"
+          },
+          "os": {
+            "properties": {
+              "name": {
+                "fields": {
+                  "text": {
+                    "type": "match_only_text"
+                  }
+                },
+                "type": "keyword"
+              }
+            }
+          },
+          "version": {
+            "ignore_above": 1024,
+            "type": "keyword"
+          }
+        }
+      }
+    }
+  }
+}
