@@ -1,0 +1,708 @@
+[
+  {
+    "agent": {
+      "name": "fa95312d177e",
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "type": "filebeat",
+      "ephemeral_id": "57bbd0d8-8aa3-4c29-b4ad-f5c9cbc813c1",
+      "version": "8.17.10"
+    },
+    "elastic_agent": {
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "source": {
+      "address": "198.51.100.1",
+      "ip": "198.51.100.1"
+    },
+    "tags": [
+      "actor_target_mapping",
+      "forwarded",
+      "aws-cloudtrail"
+    ],
+    "cloud": {
+      "region": "us-east-1",
+      "account": {
+        "id": "111111111111"
+      }
+    },
+    "actor": {
+      "entity": {
+        "id": [
+          "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        ]
+      }
+    },
+    "input": {
+      "type": "aws-s3"
+    },
+    "@timestamp": "2026-12-28T16:43:01.000Z",
+    "ecs": {
+      "version": "8.11.0"
+    },
+    "related": {
+      "user": [
+        "rulewright-selfkey",
+        "AROAEXAMPLE000000001:lab-admin-1",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d"
+      ],
+      "entity": [
+        "AKIAEXAMPLE000000002",
+        "ASIAEXAMPLE000000003",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1",
+        "rulewright-selfkey"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "aws.cloudtrail"
+    },
+    "tls": {
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "client": {
+        "server_name": "iam.amazonaws.com"
+      },
+      "version": "1.3",
+      "version_protocol": "tls"
+    },
+    "aws": {
+      "cloudtrail": {
+        "event_version": "1.11",
+        "flattened": {
+          "request_parameters": {
+            "accessKeyId": "AKIAEXAMPLE000000002",
+            "userName": "rulewright-selfkey"
+          }
+        },
+        "event_type": "AwsApiCall",
+        "read_only": false,
+        "user_identity": {
+          "access_key_id": "ASIAEXAMPLE000000003",
+          "session_context": {
+            "session_issuer": {
+              "account_id": "111111111111",
+              "type": "Role",
+              "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+              "principal_id": "AROAEXAMPLE000000001"
+            },
+            "mfa_authenticated": "false",
+            "creation_date": "2026-12-28T16:34:47.000Z"
+          },
+          "type": "AssumedRole",
+          "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        },
+        "recipient_account_id": "111111111111",
+        "event_category": "Management",
+        "request_parameters": "{accessKeyId=AKIAEXAMPLE000000002, userName=rulewright-selfkey}",
+        "request_id": "708bf938-4d2e-4ec2-8270-386475ebe1e3",
+        "management_event": true
+      }
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-28T16:44:37Z",
+      "provider": "iam.amazonaws.com",
+      "created": "2026-12-28T16:44:27.018Z",
+      "kind": "event",
+      "action": "DeleteAccessKey",
+      "id": "3f403ecc-7c73-402c-a051-ab8bb1c11ec8",
+      "type": [
+        "user",
+        "change"
+      ],
+      "category": [
+        "iam"
+      ],
+      "dataset": "aws.cloudtrail",
+      "outcome": "success"
+    },
+    "user": {
+      "name": "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+      "id": "AROAEXAMPLE000000001:lab-admin-1",
+      "target": {
+        "name": "rulewright-selfkey"
+      }
+    },
+    "user_agent": {
+      "original": "aws-cli/2.44.8 md/awscrt#0.38.1 ua/2.1 os/windows#11 md/arch#amd64 lang/python#3.14.10 md/pyimpl#CPython m/s,r,Z,E,b cfg/retry-mode#standard md/installer#exe sid/cfa0c53abf68 md/prompt#off md/command#iam.delete-access-key",
+      "name": "aws-cli",
+      "device": {
+        "name": "Other"
+      },
+      "version": "2.44.8"
+    }
+  },
+  {
+    "agent": {
+      "name": "fa95312d177e",
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "ephemeral_id": "57bbd0d8-8aa3-4c29-b4ad-f5c9cbc813c1",
+      "type": "filebeat",
+      "version": "8.17.10"
+    },
+    "elastic_agent": {
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "source": {
+      "address": "198.51.100.1",
+      "ip": "198.51.100.1"
+    },
+    "tags": [
+      "actor_target_mapping",
+      "forwarded",
+      "aws-cloudtrail"
+    ],
+    "cloud": {
+      "region": "us-east-1",
+      "account": {
+        "id": "111111111111"
+      }
+    },
+    "actor": {
+      "entity": {
+        "id": [
+          "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        ]
+      }
+    },
+    "input": {
+      "type": "aws-s3"
+    },
+    "@timestamp": "2026-12-28T16:43:00.000Z",
+    "ecs": {
+      "version": "8.11.0"
+    },
+    "related": {
+      "user": [
+        "rulewright-selfkey",
+        "AROAEXAMPLE000000001:lab-admin-1",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d"
+      ],
+      "entity": [
+        "AKIAEXAMPLE000000004",
+        "ASIAEXAMPLE000000003",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1",
+        "rulewright-selfkey"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "aws.cloudtrail"
+    },
+    "tls": {
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "client": {
+        "server_name": "iam.amazonaws.com"
+      },
+      "version": "1.3",
+      "version_protocol": "tls"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-28T16:45:37Z",
+      "provider": "iam.amazonaws.com",
+      "created": "2026-12-28T16:45:27.075Z",
+      "kind": "event",
+      "action": "DeleteAccessKey",
+      "id": "8af18906-d411-4517-9374-3d8fbb404159",
+      "type": [
+        "user",
+        "change"
+      ],
+      "category": [
+        "iam"
+      ],
+      "dataset": "aws.cloudtrail",
+      "outcome": "success"
+    },
+    "aws": {
+      "cloudtrail": {
+        "event_version": "1.11",
+        "flattened": {
+          "request_parameters": {
+            "accessKeyId": "AKIAEXAMPLE000000004",
+            "userName": "rulewright-selfkey"
+          }
+        },
+        "event_type": "AwsApiCall",
+        "read_only": false,
+        "user_identity": {
+          "access_key_id": "ASIAEXAMPLE000000003",
+          "session_context": {
+            "session_issuer": {
+              "account_id": "111111111111",
+              "type": "Role",
+              "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+              "principal_id": "AROAEXAMPLE000000001"
+            },
+            "mfa_authenticated": "false",
+            "creation_date": "2026-12-28T16:34:47.000Z"
+          },
+          "type": "AssumedRole",
+          "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        },
+        "recipient_account_id": "111111111111",
+        "event_category": "Management",
+        "request_parameters": "{accessKeyId=AKIAEXAMPLE000000004, userName=rulewright-selfkey}",
+        "request_id": "ba5cc14d-52c1-4700-b837-b2b9e6a408db",
+        "management_event": true
+      }
+    },
+    "user": {
+      "name": "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+      "id": "AROAEXAMPLE000000001:lab-admin-1",
+      "target": {
+        "name": "rulewright-selfkey"
+      }
+    },
+    "user_agent": {
+      "original": "aws-cli/2.44.8 md/awscrt#0.38.1 ua/2.1 os/windows#11 md/arch#amd64 lang/python#3.14.10 md/pyimpl#CPython m/s,r,Z,E,b cfg/retry-mode#standard md/installer#exe sid/cfa0c53abf68 md/prompt#off md/command#iam.delete-access-key",
+      "name": "aws-cli",
+      "device": {
+        "name": "Other"
+      },
+      "version": "2.44.8"
+    }
+  },
+  {
+    "agent": {
+      "name": "fa95312d177e",
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "ephemeral_id": "57bbd0d8-8aa3-4c29-b4ad-f5c9cbc813c1",
+      "type": "filebeat",
+      "version": "8.17.10"
+    },
+    "elastic_agent": {
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "source": {
+      "address": "198.51.100.1",
+      "ip": "198.51.100.1"
+    },
+    "tags": [
+      "actor_target_mapping",
+      "forwarded",
+      "aws-cloudtrail"
+    ],
+    "target": {
+      "entity": {
+        "id": [
+          "AKIAEXAMPLE000000002"
+        ]
+      }
+    },
+    "cloud": {
+      "region": "us-east-1",
+      "account": {
+        "id": "111111111111"
+      }
+    },
+    "actor": {
+      "entity": {
+        "id": [
+          "arn:aws:iam::111111111111:user/rulewright-selfkey"
+        ]
+      }
+    },
+    "input": {
+      "type": "aws-s3"
+    },
+    "@timestamp": "2026-12-28T16:42:42.000Z",
+    "ecs": {
+      "version": "8.11.0"
+    },
+    "related": {
+      "user": [
+        "AIDAEXAMPLE000000005",
+        "rulewright-selfkey"
+      ],
+      "entity": [
+        "AKIAEXAMPLE000000004",
+        "AKIAEXAMPLE000000002",
+        "arn:aws:iam::111111111111:user/rulewright-selfkey",
+        "rulewright-selfkey"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "aws.cloudtrail"
+    },
+    "tls": {
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "client": {
+        "server_name": "iam.amazonaws.com"
+      },
+      "version": "1.3",
+      "version_protocol": "tls"
+    },
+    "aws": {
+      "cloudtrail": {
+        "event_version": "1.11",
+        "flattened": {
+          "response_elements": {
+            "accessKey": {
+              "accessKeyId": "AKIAEXAMPLE000000002",
+              "userName": "rulewright-selfkey",
+              "status": "Active",
+              "createDate": "2026-12-28T16:42:42Z"
+            }
+          }
+        },
+        "event_type": "AwsApiCall",
+        "read_only": false,
+        "user_identity": {
+          "access_key_id": "AKIAEXAMPLE000000004",
+          "type": "IAMUser",
+          "arn": "arn:aws:iam::111111111111:user/rulewright-selfkey"
+        },
+        "recipient_account_id": "111111111111",
+        "event_category": "Management",
+        "request_id": "967ae6c7-5559-4892-a052-f64946a05237",
+        "response_elements": "{accessKey={accessKeyId=AKIAEXAMPLE000000002, userName=rulewright-selfkey, status=Active, createDate=2026-12-28T16:42:42Z}}",
+        "management_event": true
+      }
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-28T16:45:37Z",
+      "provider": "iam.amazonaws.com",
+      "created": "2026-12-28T16:45:27.075Z",
+      "kind": "event",
+      "action": "CreateAccessKey",
+      "id": "cf18c785-ff6c-4f4d-96a8-0126c0f7b770",
+      "type": [
+        "user",
+        "change"
+      ],
+      "category": [
+        "iam"
+      ],
+      "dataset": "aws.cloudtrail",
+      "outcome": "success"
+    },
+    "user": {
+      "name": "rulewright-selfkey",
+      "id": "AIDAEXAMPLE000000005"
+    },
+    "user_agent": {
+      "original": "aws-cli/2.44.8 md/awscrt#0.38.1 ua/2.1 os/windows#11 md/arch#amd64 lang/python#3.14.10 md/pyimpl#CPython m/g,E,Z,b cfg/retry-mode#standard md/installer#exe sid/cfa0c53abf68 md/prompt#off md/command#iam.create-access-key",
+      "name": "aws-cli",
+      "device": {
+        "name": "Other"
+      },
+      "version": "2.44.8"
+    }
+  },
+  {
+    "agent": {
+      "name": "fa95312d177e",
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "ephemeral_id": "57bbd0d8-8aa3-4c29-b4ad-f5c9cbc813c1",
+      "type": "filebeat",
+      "version": "8.17.10"
+    },
+    "elastic_agent": {
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "source": {
+      "address": "198.51.100.1",
+      "ip": "198.51.100.1"
+    },
+    "tags": [
+      "actor_target_mapping",
+      "forwarded",
+      "aws-cloudtrail"
+    ],
+    "target": {
+      "entity": {
+        "id": [
+          "rulewright-selfkey"
+        ]
+      }
+    },
+    "cloud": {
+      "region": "us-east-1",
+      "account": {
+        "id": "111111111111"
+      }
+    },
+    "actor": {
+      "entity": {
+        "id": [
+          "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        ]
+      }
+    },
+    "input": {
+      "type": "aws-s3"
+    },
+    "@timestamp": "2026-12-28T16:41:24.000Z",
+    "ecs": {
+      "version": "8.11.0"
+    },
+    "related": {
+      "user": [
+        "rulewright-selfkey",
+        "AROAEXAMPLE000000001:lab-admin-1",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d"
+      ],
+      "entity": [
+        "ASIAEXAMPLE000000003",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1",
+        "rulewright-selfkey"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "aws.cloudtrail"
+    },
+    "tls": {
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "client": {
+        "server_name": "iam.amazonaws.com"
+      },
+      "version": "1.3",
+      "version_protocol": "tls"
+    },
+    "aws": {
+      "cloudtrail": {
+        "event_version": "1.11",
+        "error_message": "User with name rulewright-selfkey already exists.",
+        "flattened": {
+          "request_parameters": {
+            "userName": "rulewright-selfkey"
+          }
+        },
+        "event_type": "AwsApiCall",
+        "read_only": false,
+        "user_identity": {
+          "access_key_id": "ASIAEXAMPLE000000003",
+          "session_context": {
+            "session_issuer": {
+              "account_id": "111111111111",
+              "type": "Role",
+              "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+              "principal_id": "AROAEXAMPLE000000001"
+            },
+            "mfa_authenticated": "false",
+            "creation_date": "2026-12-28T16:34:47.000Z"
+          },
+          "type": "AssumedRole",
+          "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        },
+        "error_code": "EntityAlreadyExistsException",
+        "recipient_account_id": "111111111111",
+        "event_category": "Management",
+        "request_parameters": "{userName=rulewright-selfkey}",
+        "request_id": "82c6cde9-74cb-4def-b65d-965e98ed4a31",
+        "management_event": true
+      }
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-28T16:45:37Z",
+      "provider": "iam.amazonaws.com",
+      "created": "2026-12-28T16:45:27.075Z",
+      "kind": "event",
+      "action": "CreateUser",
+      "id": "cc53e1af-e6d8-41e1-a21a-d9d5d83c8917",
+      "type": [
+        "user",
+        "creation"
+      ],
+      "category": [
+        "iam"
+      ],
+      "dataset": "aws.cloudtrail",
+      "outcome": "failure"
+    },
+    "user": {
+      "name": "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+      "id": "AROAEXAMPLE000000001:lab-admin-1",
+      "target": {
+        "name": "rulewright-selfkey"
+      }
+    },
+    "user_agent": {
+      "original": "aws-cli/2.44.8 md/awscrt#0.38.1 ua/2.1 os/windows#11 md/arch#amd64 lang/python#3.14.10 md/pyimpl#CPython m/s,r,Z,E,b cfg/retry-mode#standard md/installer#exe sid/cfa0c53abf68 md/prompt#off md/command#iam.create-user",
+      "name": "aws-cli",
+      "device": {
+        "name": "Other"
+      },
+      "version": "2.44.8"
+    }
+  },
+  {
+    "agent": {
+      "name": "fa95312d177e",
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "ephemeral_id": "57bbd0d8-8aa3-4c29-b4ad-f5c9cbc813c1",
+      "type": "filebeat",
+      "version": "8.17.10"
+    },
+    "elastic_agent": {
+      "id": "fef8bce7-765c-4c68-a2fd-857867ac89a9",
+      "version": "8.17.10",
+      "snapshot": false
+    },
+    "source": {
+      "address": "198.51.100.1",
+      "ip": "198.51.100.1"
+    },
+    "tags": [
+      "actor_target_mapping",
+      "forwarded",
+      "aws-cloudtrail"
+    ],
+    "target": {
+      "entity": {
+        "id": [
+          "rulewright-selfkey"
+        ]
+      }
+    },
+    "cloud": {
+      "region": "us-east-1",
+      "account": {
+        "id": "111111111111"
+      }
+    },
+    "actor": {
+      "entity": {
+        "id": [
+          "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        ]
+      }
+    },
+    "input": {
+      "type": "aws-s3"
+    },
+    "@timestamp": "2026-12-28T16:39:34.000Z",
+    "ecs": {
+      "version": "8.11.0"
+    },
+    "related": {
+      "user": [
+        "rulewright-selfkey",
+        "AIDAEXAMPLE000000005",
+        "AROAEXAMPLE000000001:lab-admin-1",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d"
+      ],
+      "entity": [
+        "AIDAEXAMPLE000000005",
+        "ASIAEXAMPLE000000003",
+        "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+        "arn:aws:iam::111111111111:user/rulewright-selfkey",
+        "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1",
+        "rulewright-selfkey"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "aws.cloudtrail"
+    },
+    "tls": {
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "client": {
+        "server_name": "iam.amazonaws.com"
+      },
+      "version": "1.3",
+      "version_protocol": "tls"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-28T16:44:37Z",
+      "provider": "iam.amazonaws.com",
+      "created": "2026-12-28T16:44:27.018Z",
+      "kind": "event",
+      "action": "CreateUser",
+      "id": "008dd11e-1628-407a-a472-796e8fd6180a",
+      "type": [
+        "user",
+        "creation"
+      ],
+      "category": [
+        "iam"
+      ],
+      "dataset": "aws.cloudtrail",
+      "outcome": "success"
+    },
+    "aws": {
+      "cloudtrail": {
+        "event_version": "1.11",
+        "flattened": {
+          "request_parameters": {
+            "userName": "rulewright-selfkey"
+          },
+          "response_elements": {
+            "user": {
+              "path": "/",
+              "userName": "rulewright-selfkey",
+              "arn": "arn:aws:iam::111111111111:user/rulewright-selfkey",
+              "userId": "AIDAEXAMPLE000000005",
+              "createDate": "2026-12-28T16:39:34Z"
+            }
+          }
+        },
+        "event_type": "AwsApiCall",
+        "read_only": false,
+        "user_identity": {
+          "access_key_id": "ASIAEXAMPLE000000003",
+          "session_context": {
+            "session_issuer": {
+              "account_id": "111111111111",
+              "type": "Role",
+              "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+              "principal_id": "AROAEXAMPLE000000001"
+            },
+            "mfa_authenticated": "false",
+            "creation_date": "2026-12-28T16:34:47.000Z"
+          },
+          "type": "AssumedRole",
+          "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d/lab-admin-1"
+        },
+        "recipient_account_id": "111111111111",
+        "event_category": "Management",
+        "request_parameters": "{userName=rulewright-selfkey}",
+        "request_id": "ecb9e2f9-685b-4d9e-b732-385c4d6f112c",
+        "response_elements": "{user={path=/, userName=rulewright-selfkey, arn=arn:aws:iam::111111111111:user/rulewright-selfkey, userId=AIDAEXAMPLE000000005, createDate=2026-12-28T16:39:34Z}}",
+        "management_event": true
+      }
+    },
+    "user": {
+      "name": "AWSReservedSSO_AdministratorAccess_2f7f0d0ba64f2e9d",
+      "id": "AROAEXAMPLE000000001:lab-admin-1",
+      "target": {
+        "name": "rulewright-selfkey",
+        "id": "AIDAEXAMPLE000000005"
+      }
+    },
+    "user_agent": {
+      "original": "aws-cli/2.44.8 md/awscrt#0.38.1 ua/2.1 os/windows#11 md/arch#amd64 lang/python#3.14.10 md/pyimpl#CPython m/s,r,Z,E,b cfg/retry-mode#standard md/installer#exe sid/cfa0c53abf68 md/prompt#off md/command#iam.create-user",
+      "name": "aws-cli",
+      "device": {
+        "name": "Other"
+      },
+      "version": "2.44.8"
+    }
+  }
+]

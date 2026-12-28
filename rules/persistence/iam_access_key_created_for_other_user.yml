@@ -1,0 +1,46 @@
+title: IAM Access Key Created for a Named User
+id: 3b8f6a1d-92c4-4e7b-a5d0-6c1f9e24b783
+status: experimental
+description: |
+  Detects an IAM CreateAccessKey call that names its target in userName, the shape of
+  adding a long-lived credential to another IAM user for persistence. A user creating
+  their own key without naming themselves is excluded. Observed in the lab as an
+  IAM Identity Center administrator session (AssumedRole) calling it for a newly
+  created user. Denied attempts match too.
+investigation_guide: |
+  1. Read the caller (userIdentity ARN), the target (requestParameters.userName), the
+     new key ID (responseElements.accessKey.accessKeyId), source IP, user agent and
+     errorCode. If caller and target are the same IAM user, it is self-service.
+  2. Benign: an administrator onboarding a service user or rotating its key. Confirm
+     with the caller's owner and a ticket or change record.
+  3. True positive signs: the caller did not make the call, the target user is new or
+     dormant or more privileged than the caller, the target already had an active key,
+     or the source IP is unfamiliar. A denied call (errorCode set) still shows intent.
+  4. Search for use of the new access key ID (userIdentity.accessKeyId) from any source.
+     If the call is not confirmed benign, deactivate the key.
+  5. Pivot on the caller's access key ID and source IP: review CreateUser,
+     AttachUserPolicy, PutUserPolicy, AddUserToGroup, CreateLoginProfile and other
+     CreateAccessKey calls before and after.
+author: Karim Ansari
+date: 2026-12-28
+references:
+  - https://attack.mitre.org/techniques/T1098/001/
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection_create_key:
+    eventSource: iam.amazonaws.com
+    eventName: CreateAccessKey
+  filter_no_target_user:
+    requestParameters.userName: null
+  condition: selection_create_key and not 1 of filter_*
+falsepositives:
+  - An administrator or infrastructure-as-code creating or rotating a key for a service user
+  - A user who names themselves in userName when creating their own key
+  - Authorized attack simulation in the sandbox account
+level: medium
