@@ -1,0 +1,7 @@
+rule: rules/persistence/iam_access_key_created_for_other_user.yml
+fixtures:
+  - file: tests/fixtures/attack_iam_access_key_created_for_other_user.json
+    expect: all
+  - file: tests/fixtures/benign_iam_access_key_created_for_other_user.json
+    expect: none
+    covers: filter_no_target_user
