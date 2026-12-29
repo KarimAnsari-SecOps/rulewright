@@ -113,9 +113,11 @@ def filter_queries(rule_path: str) -> dict[str, str]:
     with open(rule_path, encoding="utf-8") as f:
         doc = yaml.safe_load(f)
     det = doc.get("detection", {})
-    if "selection" not in det:
+    
+    if not any(k.startswith("selection") for k in det):
         return {}
     out = {}
+    
     for name in [k for k in det if k.startswith("filter")]:
         variant = dict(doc, detection=dict(det, condition=f"selection and {name}"))
         out[name] = make_backend().convert_rule(SigmaRule.from_dict(variant))[0]
