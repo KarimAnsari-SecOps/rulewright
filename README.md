@@ -99,6 +99,7 @@ uv run servers/list_tools.py      # import both servers and print their tools; C
 | [Non-admin user network logon to domain controller](rules/lateral_movement/non_admin_dc_logon.yml) | [T1021](https://attack.mitre.org/techniques/T1021/) Remote Services | experimental, deployed disabled |
 | [PowerShell launched with an encoded command](rules/execution/powershell_encoded_command.yml) | [T1059.001](https://attack.mitre.org/techniques/T1059/001/) PowerShell | test, deployed enabled; drafted by the detection agent |
 | [CloudTrail logging stopped](rules/defense_impairment/cloudtrail_logging_stopped.yml) | [T1685.002](https://attack.mitre.org/techniques/T1685/002/) Disable or Modify Cloud Log | test, deployed enabled; drafted by the detection agent |
+| [IAM access key created for a named user](rules/persistence/iam_access_key_created_for_other_user.yml) | [T1098.001](https://attack.mitre.org/techniques/T1098/001/) Additional Cloud Credentials | test, deployed enabled; drafted by the detection agent |
 
 ## MCP servers
 

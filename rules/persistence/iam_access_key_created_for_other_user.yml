@@ -1,6 +1,6 @@
 title: IAM Access Key Created for a Named User
 id: 3b8f6a1d-92c4-4e7b-a5d0-6c1f9e24b783
-status: experimental
+status: test
 description: |
   Detects an IAM CreateAccessKey call that names its target in userName, the shape of
   adding a long-lived credential to another IAM user for persistence. A user creating
