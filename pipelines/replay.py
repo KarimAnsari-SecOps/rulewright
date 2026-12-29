@@ -117,9 +117,9 @@ def filter_queries(rule_path: str) -> dict[str, str]:
     if not any(k.startswith("selection") for k in det):
         return {}
     out = {}
-    
+
     for name in [k for k in det if k.startswith("filter")]:
-        variant = dict(doc, detection=dict(det, condition=f"selection and {name}"))
+        variant = dict(doc, detection=dict(det, condition=f"all of selection* and {name}"))
         out[name] = make_backend().convert_rule(SigmaRule.from_dict(variant))[0]
     return out
 
